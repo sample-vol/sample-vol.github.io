@@ -15,128 +15,143 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF2F4; --surface:#FFFFFF; --ink:#15232F; --muted:#5B6B78; --line:#D3DCE2;
-  --accent:#1F5E7A; --accent-soft:#E2EEF3; --serum:#E0AE2E; --cap:#C2941A; --gel:#B9C3CA; --blood:#8E1A2C;
-  --warn-bg:#FFF4D6; --warn-ink:#6E4B00; --glass:#F7FAFB;
-  color-scheme: light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F2F5F7; --surface:#FFFFFF; --ink:#14222D; --muted:#5E6E7A; --line:#DDE4E9;
+  --accent:#1F5E7A; --accent-ink:#FFFFFF; --accent-soft:#E3EFF4; --sel:#F1F8FB;
+  --serum:#E0AE2E; --cap:#C2941A; --gel:#B9C3CA; --blood:#8E1A2C; --glass:#F7FAFB;
+  --warn-bg:#FFF4D6; --warn-ink:#6E4B00; --tag:#EEF2F5;
+  color-scheme: light; box-sizing:border-box;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0F171D; --surface:#17222A; --ink:#E6EDF1; --muted:#93A3AE; --line:#2A3843;
-    --accent:#72B6D4; --accent-soft:#1C3340; --serum:#E3B33C; --cap:#C99B22; --gel:#5E6B74; --blood:#C2384F;
-    --warn-bg:#3A2E10; --warn-ink:#F2CF73; --glass:#1D2A33;
+    --bg:#0E161C; --surface:#16212A; --ink:#E6EDF1; --muted:#93A3AE; --line:#26343F;
+    --accent:#6FB3D2; --accent-ink:#0E161C; --accent-soft:#1B3340; --sel:#18303C;
+    --serum:#E3B33C; --cap:#C99B22; --gel:#5E6B74; --blood:#C2384F; --glass:#1D2A33;
+    --warn-bg:#3A2E10; --warn-ink:#F2CF73; --tag:#1F2C36;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0F171D; --surface:#17222A; --ink:#E6EDF1; --muted:#93A3AE; --line:#2A3843;
-  --accent:#72B6D4; --accent-soft:#1C3340; --serum:#E3B33C; --cap:#C99B22; --gel:#5E6B74; --blood:#C2384F;
-  --warn-bg:#3A2E10; --warn-ink:#F2CF73; --glass:#1D2A33;
+  --bg:#0E161C; --surface:#16212A; --ink:#E6EDF1; --muted:#93A3AE; --line:#26343F;
+  --accent:#6FB3D2; --accent-ink:#0E161C; --accent-soft:#1B3340; --sel:#18303C;
+  --serum:#E3B33C; --cap:#C99B22; --gel:#5E6B74; --blood:#C2384F; --glass:#1D2A33;
+  --warn-bg:#3A2E10; --warn-ink:#F2CF73; --tag:#1F2C36;
   color-scheme: dark;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;
-  padding-bottom:150px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 
-.top{padding:22px 0 6px}
-.top h1{margin:0;font-size:1.45rem;font-weight:700;letter-spacing:-0.01em}
-.top .sub{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+/* 상단 */
+.appbar{background:var(--accent);color:var(--accent-ink);padding:calc(env(safe-area-inset-top,0px) + 18px) 0 18px}
+.appbar .wrap{display:flex;align-items:center;gap:12px}
+.appbar svg{flex:none}
+.appbar h1{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}
+.appbar p{margin:2px 0 0;font-size:.82rem;opacity:.85}
 
-.searchbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0}
+/* 검색 + 탭 (고정) */
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 0;border-bottom:1px solid var(--line)}
 .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);
-  border-radius:14px;padding:0 6px 0 14px;min-height:52px}
+  border-radius:14px;padding:0 6px 0 14px;min-height:50px}
 .search:focus-within{border-color:var(--accent)}
 .search svg{flex:none;color:var(--muted)}
 .search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:12px 0;outline:none}
 .search input::-webkit-search-cancel-button{display:none}
-.clear{border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:.88rem}
+.clear{border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px;font-size:.88rem}
 .clear[hidden]{display:none}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tab{flex:1;border:0;background:none;padding:12px 4px 11px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;font-size:.98rem}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .n{display:inline-block;min-width:22px;padding:0 7px;margin-left:4px;border-radius:999px;background:var(--tag);color:var(--muted);font-size:.8rem;line-height:22px}
+.tab[aria-selected="true"] .n{background:var(--accent);color:var(--accent-ink)}
 
-h2{font-size:.95rem;font-weight:600;margin:0;color:var(--muted)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
-.linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;font-size:.88rem;padding:6px 2px}
+main{padding-top:16px}
+.hint{color:var(--muted);font-size:.86rem;margin:0 2px 10px}
 
-#results{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:2px}
-.res{display:flex;width:100%;align-items:center;gap:12px;text-align:left;border:0;background:none;
-  padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}
-.res:first-child{border-top:0}
-.res:hover{background:var(--glass)}
-.res .code{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;width:3.4em;flex:none}
-.res .nm{flex:1;min-width:0}
-.res .tag{flex:none;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.res .tag.other{color:var(--warn-ink);background:var(--warn-bg);padding:2px 8px;border-radius:999px}
-.res .mark{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.95rem;color:transparent}
-.res[aria-pressed="true"] .mark{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.res-note{padding:12px 14px;color:var(--muted);font-size:.9rem}
+/* 분류 아코디언 */
+.group{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.ghead{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:14px 14px;text-align:left;min-height:54px}
+.ghead .gname{flex:1;min-width:0;font-weight:600}
+.ghead .gcount{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.ghead .gsel{background:var(--accent);color:var(--accent-ink);font-size:.78rem;font-weight:600;border-radius:999px;padding:1px 8px}
+.ghead .gsel[hidden]{display:none}
+.ghead .chev{flex:none;color:var(--muted);transition:transform .2s}
+.ghead[aria-expanded="true"] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.ghead .chev{transition:none}}
+.gbody{border-top:1px solid var(--line)}
+.gbody[hidden]{display:none}
 
-#list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-#list:empty{display:none}
-.item{display:flex;align-items:flex-start;gap:12px;padding:12px 8px 12px 14px;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.item .code{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;width:3.4em;flex:none;padding-top:2px}
-.item .body{flex:1;min-width:0}
-.item .nm{font-weight:500}
-.item .meta{font-size:.82rem;color:var(--muted);margin-top:2px}
-.item .meta.warn{color:var(--warn-ink)}
-.item .vol{flex:none;font-variant-numeric:tabular-nums;font-weight:600;padding-top:1px;white-space:nowrap}
-.item .vol.na{color:var(--warn-ink);font-weight:500;font-size:.9rem}
-.rm{flex:none;border:0;background:none;color:var(--muted);width:34px;height:30px;border-radius:8px;cursor:pointer;font-size:1.15rem;line-height:1}
+/* 검사 행 (체크) */
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;min-height:56px}
+.row:first-child{border-top:0}
+.row input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--gel);display:grid;place-items:center;background:var(--surface)}
+.box svg{opacity:0}
+.row input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.row input:checked + .box svg{opacity:1}
+.row input:focus-visible + .box{outline:3px solid var(--accent);outline-offset:2px}
+.row:has(input:checked){background:var(--sel)}
+.rtext{flex:1;min-width:0}
+.rname{font-weight:500;line-height:1.35}
+.rsub{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:3px;font-size:.78rem;color:var(--muted)}
+.rsub .code{font-variant-numeric:tabular-nums}
+.tagx{background:var(--tag);color:var(--muted);border-radius:6px;padding:0 6px;line-height:20px}
+.tagx.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.rvol{flex:none;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.rvol.other{color:var(--warn-ink);background:var(--warn-bg);padding:2px 8px;border-radius:999px;font-size:.78rem}
+.flat{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.none{padding:18px 16px;color:var(--muted);font-size:.92rem;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+
+/* 담은 검사 탭 */
+.sel-head{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 10px}
+.sel-head h2{margin:0;font-size:1rem}
+.linkbtn{border:0;background:none;color:var(--accent);font-size:.88rem;padding:6px 2px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:24px 18px;color:var(--muted);font-size:.93rem;text-align:center}
+.empty b{display:block;color:var(--ink);margin-bottom:4px}
+.empty button{margin-top:12px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:10px 16px;font-weight:600}
+.slist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sitem{display:flex;align-items:flex-start;gap:10px;padding:12px 6px 12px 14px;border-top:1px solid var(--line)}
+.sitem:first-child{border-top:0}
+.sitem .rtext .meta{font-size:.8rem;color:var(--muted);margin-top:2px}
+.sitem .rtext .meta.warn{color:var(--warn-ink)}
+.sitem .rvol{color:var(--ink);font-weight:600;padding-top:1px}
+.rm{flex:none;border:0;background:none;color:var(--muted);width:36px;height:32px;border-radius:8px;font-size:1.2rem;line-height:1}
 .rm:hover{background:var(--glass);color:var(--ink)}
-
-.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px 18px;color:var(--muted);font-size:.93rem}
-.empty b{color:var(--ink);font-weight:600}
-
+.sec2{margin:18px 2px 10px;font-size:1rem}
 .ocard{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:12px 14px;margin-bottom:8px}
-.ocard .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.ocard .tube{font-weight:700}
-.ocard ul{margin:6px 0 0;padding:0;list-style:none}
-.ocard li{padding:8px 0;border-top:1px solid color-mix(in srgb, var(--warn-ink) 18%, transparent);display:flex;gap:10px;align-items:flex-start}
-.ocard li:first-child{border-top:0}
-.ocard li .t{flex:1;min-width:0}
-.ocard li .t b{font-weight:600}
-.ocard li .t span{display:block;font-size:.84rem;opacity:.9;margin-top:2px}
-.ocard .rm{color:var(--warn-ink)}
+.ocard .hd{display:flex;justify-content:space-between;gap:10px;font-weight:700}
 .ocard .intro{font-size:.84rem;margin-top:4px}
-.ocard li .t em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:6px}
-.extra{font-size:.84rem;margin-top:4px;color:var(--ink)}
-.extra b{font-weight:600}
-.extra[hidden]{display:none}
+.ocard ul{margin:6px 0 0;padding:0;list-style:none}
+.ocard li{padding:8px 0;border-top:1px solid color-mix(in srgb, var(--warn-ink) 18%, transparent)}
+.ocard li:first-child{border-top:0}
+.ocard li b{font-weight:600}
+.ocard li span{display:block;font-size:.84rem;opacity:.9;margin-top:2px}
+.foot{color:var(--muted);font-size:.8rem;margin:22px 2px 0}
 
-.settings{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
-.settings summary{cursor:pointer;color:var(--muted);font-size:.92rem;padding:10px 0}
-.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
-.field label{font-size:.93rem}
-.field small{display:block;color:var(--muted);font-size:.8rem}
-.field input{width:92px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.foot{color:var(--muted);font-size:.84rem;margin:18px 0 0}
-
-.panel{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);
-  box-shadow:0 -10px 30px -18px rgba(21,35,47,.45);padding-bottom:env(safe-area-inset-bottom,0px)}
-.panel-in{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
-.tube-svg{flex:none;width:34px;height:96px}
+/* 하단 결과 */
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-radius:20px 20px 0 0;
+  box-shadow:0 -10px 30px -12px rgba(20,34,45,.35);padding-bottom:env(safe-area-inset-bottom,0px)}
+.panel-in{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.tube-svg{flex:none;width:30px;height:84px}
 .tube-svg rect.fill{transition:y .45s ease,height .45s ease}
 @media (prefers-reduced-motion: reduce){.tube-svg rect.fill{transition:none}}
 .nums{flex:1;min-width:0}
-.big{font-size:2.1rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.big{font-size:2rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .big .unit{font-size:1rem;font-weight:600;margin-left:3px;color:var(--muted)}
-.big.idle{font-size:1.05rem;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.4}
-.lbl{font-size:.82rem;color:var(--muted);margin-top:2px}
-.serum{font-size:.88rem;margin-top:4px}
+.big.idle{font-size:1rem;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.4}
+.lbl{font-size:.8rem;color:var(--muted);margin-top:3px}
+.lbl[hidden],.serum[hidden],.extra[hidden]{display:none}
+.serum{font-size:.84rem;margin-top:3px}
 .serum b{font-variant-numeric:tabular-nums}
-.pwarn{font-size:.8rem;color:var(--warn-ink);background:var(--warn-bg);border-radius:8px;padding:3px 8px;margin-top:6px;display:inline-block}
-.pwarn[hidden]{display:none}
-.toggle{flex:none;align-self:flex-start;border:1.5px solid var(--line);background:none;border-radius:10px;padding:7px 11px;cursor:pointer;font-size:.85rem;color:var(--accent)}
-.toggle[aria-expanded="true"]{background:var(--accent-soft);border-color:transparent}
+.extra{font-size:.82rem;margin-top:3px;color:var(--warn-ink)}
+.extra b{font-weight:600}
+.pbtns{flex:none;display:flex;flex-direction:column;gap:6px;align-self:center}
+.pbtn{border:1.5px solid var(--line);background:none;border-radius:10px;padding:7px 11px;font-size:.84rem;color:var(--accent);white-space:nowrap}
+.pbtn[aria-expanded="true"]{background:var(--accent-soft);border-color:transparent}
+.pbtn[hidden]{display:none}
 .breakdown{max-height:46vh;overflow:auto;padding-bottom:14px;border-top:1px solid var(--line)}
 .breakdown[hidden]{display:none}
 .bd-t{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
@@ -144,52 +159,55 @@ h2{font-size:.95rem;font-weight:600;margin:0;color:var(--muted)}
 .bd-t td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 .bd-t .sub td{color:var(--muted);font-size:.82rem;padding-left:10px}
 .bd-t .sum td{border-top:1px solid var(--line);font-weight:600;padding-top:7px}
-.bd-t .grp td{color:var(--ink)}
 .bd-t .gap td{height:8px}
-.bd-note{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.bd-note{font-size:.78rem;color:var(--muted);margin:8px 0 0}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="appbar">
   <div class="wrap">
-    <h1>SST 채혈량 계산기</h1>
-    <p class="sub">검사를 담으면 채혈할 전혈량을 계산합니다. 센터에서 직접 하는 SST(혈청) 검사 기준이며, 본사 의뢰 검사는 들어 있지 않습니다.</p>
+    <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" rx="112" fill="rgba(255,255,255,.14)"/>
+      <g transform="translate(196 70)">
+        <path d="M8 70 H112 V330 a52 52 0 0 1 -104 0 Z" fill="#F7FAFB"/>
+        <rect x="8" y="190" width="104" height="80" fill="#E0AE2E"/>
+        <rect x="8" y="270" width="104" height="20" fill="#B9C3CA"/>
+        <path d="M8 290 H112 V330 a52 52 0 0 1 -104 0 Z" fill="#8E1A2C"/>
+        <rect x="0" y="16" width="120" height="62" rx="12" fill="#C2941A"/>
+      </g>
+    </svg>
+    <div>
+      <h1>SST 채혈량 계산기</h1>
+      <p>검사를 체크하면 채혈할 전혈량을 알려드려요</p>
+    </div>
   </div>
 </header>
 
-<div class="searchbar">
+<div class="sticky">
   <div class="wrap">
     <label class="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" placeholder="검사코드 또는 검사명 (예: 41004, TSH)" autocomplete="off" aria-label="검사 검색">
+      <input id="q" type="search" inputmode="search" placeholder="검사명이나 코드로 찾기 (예: TSH)" autocomplete="off" aria-label="검사 찾기">
       <button class="clear" id="clear" type="button" hidden>지우기</button>
     </label>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabPick" role="tab" aria-selected="true" aria-controls="viewPick" type="button">검사 고르기</button>
+      <button class="tab" id="tabSel" role="tab" aria-selected="false" aria-controls="viewSel" type="button">담은 검사<span class="n" id="selN">0</span></button>
+    </div>
   </div>
 </div>
 
 <main class="wrap">
-  <section id="results" hidden aria-live="polite"></section>
-
-  <section>
-    <div class="sec-head">
-      <h2 id="selTitle">담은 검사</h2>
-      <button class="linkbtn" id="reset" type="button" hidden>모두 비우기</button>
-    </div>
-    <ol id="list"></ol>
-    <div class="empty" id="empty">
-      <b>검사를 검색해서 담아보세요.</b><br>
-      여러 검사를 담으면 같은 장비에서 하는 검사끼리 묶어 한 번에 필요한 혈청량을 계산합니다.
-    </div>
+  <section id="viewPick" role="tabpanel" aria-labelledby="tabPick">
+    <p class="hint" id="pickHint">분류를 눌러 펼친 뒤 검사를 체크하세요.</p>
+    <div id="pickList"></div>
   </section>
 
-  <section id="others" hidden>
-    <div class="sec-head"><h2>용기별로 함께 챙길 것</h2></div>
-    <div id="olist"></div>
+  <section id="viewSel" role="tabpanel" aria-labelledby="tabSel" hidden>
+    <div id="selBody"></div>
   </section>
 
-
-
-  <p class="foot">안내용 추정치입니다. 용혈·지방혈 검체나 재검을 고려하면 더 필요할 수 있으니, 애매하면 센터로 문의해주세요. · 기초자료 기준일 2026-12-04</p>
+  <p class="foot">센터에서 직접 하는 SST(혈청) 검사 기준이며, 본사 의뢰 검사는 들어 있지 않습니다. 안내용 추정치로, 용혈·지방혈이나 재검을 고려하면 더 필요할 수 있으니 애매하면 센터로 문의해주세요. · 기초자료 기준일 2026-12-04</p>
 </main>
 
 <aside class="panel" aria-label="계산 결과">
@@ -203,30 +221,33 @@ h2{font-size:.95rem;font-weight:600;margin:0;color:var(--muted)}
         <rect class="fill" id="tSerum" x="0" y="94" width="34" height="0" fill="var(--serum)"/>
       </g>
       <rect x="2" y="2" width="30" height="15" rx="3" fill="var(--cap)"/>
-      <rect x="2" y="12" width="30" height="5" fill="var(--cap)" opacity=".7"/>
     </svg>
-    <div class="nums">
-      <div class="big idle" id="blood">검사를 담으면<br>채혈량이 표시됩니다</div>
-      <div class="lbl" id="bloodLbl" hidden>권장 채혈량 (SST)</div>
-      <div class="serum" id="serumLine" hidden>혈청 <b id="serum">0</b> µL 필요 <span id="tubes"></span></div>
+    <div class="nums" aria-live="polite">
+      <div class="big idle" id="blood">검사를 체크하면<br>채혈량이 표시됩니다</div>
+      <div class="lbl" id="bloodLbl" hidden></div>
+      <div class="serum" id="serumLine" hidden></div>
       <div class="extra" id="extra" hidden></div>
-      <div class="pwarn" id="pwarn" hidden></div>
     </div>
-    <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="bd" hidden>계산 근거</button>
+    <div class="pbtns">
+      <button class="pbtn" id="toggle" type="button" aria-expanded="false" aria-controls="bd" hidden>계산 근거</button>
+      <button class="pbtn" id="goSel" type="button" hidden>담은 검사</button>
+    </div>
   </div>
   <div class="wrap breakdown" id="bd" hidden></div>
 </aside>
 
 <script>
-const D = {"sst": [{"c": "00001", "n": "Protein, total", "v": 3.0, "grp": "장비 F", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00002", "n": "Albumin", "v": 4.0, "grp": "장비 F", "mac": "m8", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00003", "n": "Globulin", "v": 7.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Albumin", "Protein, total"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00004", "n": "A/G ratio", "v": 7.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Albumin", "Protein, total"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00005", "n": "BUN (Blood urea nitrogen)", "v": 4.0, "grp": "장비 F", "mac": "m12", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00006", "n": "Creatinine", "v": 8.0, "grp": "장비 F", "mac": "m28", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00007", "n": "B/C ratio", "v": 12.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["BUN (Blood urea nitrogen)", "Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00009", "n": "CCR (Creatinine clearance test)", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "소변 추가", "ct": "소변 검체 따로 필요", "tp": "", "cnt": 1}, {"c": "00010", "n": "Uric acid", "v": 4.0, "grp": "장비 F", "mac": "m103", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00011", "n": "Glucose", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "", "cnt": 1}, {"c": "00012", "n": "Glucose (PP1)", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "PP1", "cnt": 1}, {"c": "00013", "n": "Glucose (PP2)", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "PP2", "cnt": 1}, {"c": "00015", "n": "OGTT(100g) -Pregnant woman", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 4}, {"c": "00016", "n": "Fructosamine", "v": 6.0, "grp": "장비 C", "mac": "m40", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00018", "n": "Bilirubin, total", "v": 6.0, "grp": "장비 F", "mac": "m88", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00019", "n": "Bilirubin, direct", "v": 6.0, "grp": "장비 F", "mac": "m31", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00020", "n": "Bilirubin, indirect", "v": 12.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Bilirubin, total", "Bilirubin, direct"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00021", "n": "AST (GOT)", "v": 5.0, "grp": "장비 F", "mac": "m7", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00022", "n": "ALT (GPT)", "v": 9.0, "grp": "장비 F", "mac": "m3", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00023", "n": "GGT (γ-GTP)", "v": 6.0, "grp": "장비 F", "mac": "m41", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00024", "n": "LAP (Leucine aminopeptidase)", "v": 8.0, "grp": "장비 F", "mac": "m61", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00025", "n": "ALP (Alkaline phosphatase)", "v": 8.0, "grp": "장비 F", "mac": "m2", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00029", "n": "LDH (Lactate dehydrogenase)", "v": 5.0, "grp": "장비 F", "mac": "m62", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00030", "n": "CK (Creatine kinase)", "v": 5.0, "grp": "장비 F", "mac": "m17", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00031", "n": "CK-MB", "v": 15.0, "grp": "장비 C", "mac": "m18", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00032", "n": "Troponin I (TnI)", "v": 110.0, "grp": "장비 B", "mac": "m101", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00038", "n": "Amylase", "v": 3.0, "grp": "장비 F", "mac": "m4", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00039", "n": "Amylase creatinine clearance ratio (ACCR)", "v": 11.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Amylase", "Creatinine"], "box": "소변 추가", "ct": "소변 검체 따로 필요", "tp": "", "cnt": 1}, {"c": "00040", "n": "Lipase", "v": 3.0, "grp": "장비 F", "mac": "m65", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00041", "n": "Cholesterol,total", "v": 5.0, "grp": "장비 F", "mac": "m99", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00043", "n": "Triglyceride (TG)", "v": 5.0, "grp": "장비 F", "mac": "m92", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00044", "n": "HDL-cholesterol", "v": 5.0, "grp": "장비 F", "mac": "m52", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00045", "n": "LDL-cholesterol", "v": 5.0, "grp": "장비 F", "mac": "m63", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00046", "n": "Cardiac Risk Factor", "v": 10.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Cholesterol,total", "HDL-cholesterol"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00051", "n": "Apolipoprotein A-I", "v": 8.0, "grp": "장비 F", "mac": "m11", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00053", "n": "Apolipoprotein B", "v": 4.0, "grp": "장비 F", "mac": "m5", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00058", "n": "Lipoprotein (a) (LP(a))", "v": 6.0, "grp": "장비 F", "mac": "m67", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00059", "n": "Ionized calcium (Ca++)", "v": 100.0, "grp": "장비 A", "mac": "m21", "st": "", "cp": null, "box": "", "ct": "공기에 닿으면 값이 변함 · 마개를 열지 말고 빨리 검사", "tp": "", "cnt": 1}, {"c": "00061", "n": "Calcium (Ca)", "v": 6.0, "grp": "장비 F", "mac": "m25", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00062", "n": "Phosphorus (P)", "v": 5.0, "grp": "장비 F", "mac": "m55", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00063", "n": "Sodium (Na)", "v": 5.0, "grp": "장비 F", "mac": "m75", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00064", "n": "Potassium (K)", "v": 5.0, "grp": "장비 F", "mac": "m60", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00065", "n": "Chloride (Cl)", "v": 5.0, "grp": "장비 F", "mac": "m26", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00066", "n": "Anion GAP", "v": 30.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Sodium (Na)", "Chloride (Cl)", "CO2, Total"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00067", "n": "CO2, Total", "v": 20.0, "grp": "장비 C", "mac": "m89", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00069", "n": "Iron (Fe)", "v": 12.0, "grp": "장비 F", "mac": "m59", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00070", "n": "UIBC", "v": 12.0, "grp": "장비 F", "mac": "m102", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00071", "n": "TIBC", "v": 24.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Iron (Fe)", "UIBC"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00072", "n": "Transferrin saturation", "v": 24.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Iron (Fe)", "UIBC"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00077", "n": "OGTT (50g)", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 1}, {"c": "00090", "n": "ALP (소아)", "v": 8.0, "grp": "장비 F", "mac": "m2", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00094", "n": "eGFR", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00096", "n": "Cholesterol (Child),total", "v": 5.0, "grp": "장비 F", "mac": "m99", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00097", "n": "Triglyceride (Child)", "v": 5.0, "grp": "장비 F", "mac": "m92", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00098", "n": "OGTT(75g)-Pregnant woman", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 3}, {"c": "00099", "n": "OGTT (75g)", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 2}, {"c": "00116", "n": "Magnesium (Mg)", "v": 4.0, "grp": "장비 F", "mac": "m72", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00151", "n": "LDL-cholesterol (계산법)", "v": 15.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Cholesterol,total", "Triglyceride (TG)", "HDL-cholesterol"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00154", "n": "Calcium X Phosphorus", "v": 11.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Calcium (Ca)", "Phosphorus (P)"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00155", "n": "Iron (Child)", "v": 12.0, "grp": "장비 F", "mac": "m59", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00156", "n": "TIBC (Child)", "v": 24.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Iron (Fe)", "UIBC"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00157", "n": "BUN (투석후)", "v": 4.0, "grp": "장비 F", "mac": "m12", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00159", "n": "eGFR (CKD-EPI)", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00211", "n": "Digoxin (Dinoxin, Lanoxin)", "v": 20.0, "grp": "장비 C", "mac": "m33", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00220", "n": "Lithium (Li, 리튬)", "v": 100.0, "grp": "장비 A", "mac": "m66", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00221", "n": "Methotrexate, MTX (Celonitin)", "v": 100.0, "grp": "장비 B", "mac": "m71", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00234", "n": "Alcohol (Ethanol)", "v": 4.0, "grp": "장비 C", "mac": "", "st": "", "cp": null, "box": "", "ct": "채혈 부위 알코올 소독 금지 · 마개를 열지 말고 그대로 보냄", "tp": "", "cnt": 1}, {"c": "00283", "n": "Cystatin C", "v": 8.0, "grp": "장비 F", "mac": "m30", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00287", "n": "FIB-4 Index", "v": 14.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["AST (GOT)", "ALT (GPT)"], "box": "EDTA 추가", "ct": "혈소판 수치는 EDTA 검체(CBC)로 따로 필요", "tp": "", "cnt": 1}, {"c": "00326", "n": "Glycated Albumin", "v": 12.0, "grp": "장비 F", "mac": "m43", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00414", "n": "Corrected Ca", "v": 10.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Calcium (Ca)", "Albumin"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00421", "n": "Urea clearance", "v": 4.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["BUN (Blood urea nitrogen)"], "box": "소변 추가", "ct": "소변 검체 따로 필요", "tp": "", "cnt": 1}, {"c": "00528", "n": "BUN (투석후)", "v": 4.0, "grp": "장비 F", "mac": "m12", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00703", "n": "MAST Allergy Integrated panel", "v": 200.0, "grp": "장비 G", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00706", "n": "C3", "v": 10.0, "grp": "장비 C", "mac": "m14", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00708", "n": "C4", "v": 10.0, "grp": "장비 C", "mac": "m15", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00719", "n": "IgA", "v": 10.0, "grp": "장비 C", "mac": "m56", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00992", "n": "L(lipemic)", "v": 0.0, "grp": "장비 F", "mac": "", "st": "검체지수", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00993", "n": "H(hemolysis)", "v": 0.0, "grp": "장비 F", "mac": "", "st": "검체지수", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00994", "n": "I(icteric)", "v": 0.0, "grp": "장비 F", "mac": "", "st": "검체지수", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "01024", "n": "ALB (BCP)", "v": 4.0, "grp": "장비 F", "mac": "m8", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "01025", "n": "GA", "v": 12.0, "grp": "장비 F", "mac": "m43", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21001", "n": "HBsAg (정성)", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21002", "n": "Anti-HBs (정성)", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21026", "n": "CRP (정성)", "v": 3.0, "grp": "장비 F", "mac": "m19", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21027", "n": "CRP (정량)", "v": 3.0, "grp": "장비 F", "mac": "m19", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21029", "n": "ASO (정성)", "v": 3.0, "grp": "장비 F", "mac": "m6", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21030", "n": "ASO (정량)", "v": 3.0, "grp": "장비 F", "mac": "m6", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21031", "n": "RF (정성)", "v": 5.0, "grp": "장비 F", "mac": "m83", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21032", "n": "RF (정량)", "v": 5.0, "grp": "장비 F", "mac": "m83", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21061", "n": "Widal test", "v": 200.0, "grp": "수기", "mac": "", "st": "수기", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21101", "n": "HBsAg (정밀)", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21102", "n": "Anti-HBs (정밀)", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21103", "n": "HBeAg", "v": 80.0, "grp": "장비 B", "mac": "m48", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21104", "n": "Anti-HBe", "v": 150.0, "grp": "장비 B", "mac": "m47", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21106", "n": "Mycoplasma pneumoniae IgG", "v": 20.0, "grp": "장비 E", "mac": "m68", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21107", "n": "Mycoplasma pneumoniae IgM", "v": 20.0, "grp": "장비 E", "mac": "m69", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21111", "n": "Anti-HCV", "v": 70.0, "grp": "장비 B", "mac": "m51", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21112", "n": "HIV Ag/Ab", "v": 150.0, "grp": "장비 B", "mac": "m54", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21123", "n": "Rubella virus IgG", "v": 70.0, "grp": "장비 B", "mac": "m86", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21124", "n": "Rubella virus IgM", "v": 70.0, "grp": "장비 B", "mac": "m87", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21141", "n": "VZV IgG", "v": 20.0, "grp": "장비 E", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21142", "n": "VZV IgM", "v": 20.0, "grp": "장비 E", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21267", "n": "Anti-CCP Ab", "v": 50.0, "grp": "장비 B", "mac": "m9", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21295", "n": "RPR 정밀", "v": 17.0, "grp": "장비 F", "mac": "m85", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21296", "n": "TPLA 정밀", "v": 13.0, "grp": "장비 F", "mac": "m94", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21299", "n": "Procalcitonin", "v": 150.0, "grp": "장비 D", "mac": "m77", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21407", "n": "PIVKA-II", "v": 100.0, "grp": "장비 B", "mac": "m78", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21416", "n": "Antithyroglobulin Ab", "v": 11.0, "grp": "장비 C", "mac": "m93", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21417", "n": "Anti-TPO Ab", "v": 11.0, "grp": "장비 C", "mac": "m70", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21429", "n": "AFP (α-fetoprotein)", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21430", "n": "CEA (Carcinoembryonic Ag)", "v": 11.0, "grp": "장비 C", "mac": "m16", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21434", "n": "CA19-9", "v": 20.0, "grp": "장비 C", "mac": "m24", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21435", "n": "CA125", "v": 11.0, "grp": "장비 C", "mac": "m22", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21438", "n": "PSA (Prostate specific Ag)", "v": 20.0, "grp": "장비 C", "mac": "m80", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21445", "n": "Thyroglobulin", "v": 20.0, "grp": "장비 C", "mac": "m98", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21541", "n": "Transferrin", "v": 13.0, "grp": "장비 C", "mac": "m100", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21565", "n": "NT-pro-BNP", "v": 10.0, "grp": "장비 C", "mac": "m74", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21579", "n": "Vitamin B12 (Cyanocobalamin)", "v": 50.0, "grp": "장비 B", "mac": "m104", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21580", "n": "Folate (Folic acid)", "v": 50.0, "grp": "장비 B", "mac": "m37", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21581", "n": "Free PSA", "v": 20.0, "grp": "장비 C", "mac": "m38", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21598", "n": "Anti-TSHR Ab", "v": 20.0, "grp": "장비 C", "mac": "m96", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21613", "n": "Cortisol (Compound F)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21614", "n": "Cortisol (PM)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "PM", "cnt": 1}, {"c": "21615", "n": "Cortisol (Basal)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21616", "n": "Cortisol (30분)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "30분", "cnt": 1}, {"c": "21617", "n": "Cortisol (60분)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "60분", "cnt": 1}, {"c": "21618", "n": "Cortisol (90분)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "90분", "cnt": 1}, {"c": "21619", "n": "Cortisol (120분)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "120분", "cnt": 1}, {"c": "21620", "n": "Cortisol (180분)", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "180분", "cnt": 1}, {"c": "21621", "n": "DHEA-Sulfate (DHEA-S)", "v": 10.0, "grp": "장비 C", "mac": "m32", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21623", "n": "Free PSA/PSA ratio", "v": 40.0, "grp": "장비 C", "mac": "", "st": "계산항목", "cp": ["Free PSA", "PSA (Prostate specific Ag)"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21626", "n": "HE4", "v": 10.0, "grp": "장비 C", "mac": "m53", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21638", "n": "ROMA (난소암 위험도)", "v": 20.0, "grp": "장비 C", "mac": "m84", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21639", "n": "ROMA(난소암 위험도)-폐경 전", "v": 20.0, "grp": "장비 C", "mac": "m84", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21640", "n": "ROMA(난소암 위험도)-폐경 후", "v": 20.0, "grp": "장비 C", "mac": "m84", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25001", "n": "PSA (PHI)", "v": 50.0, "grp": "장비 D", "mac": "m81", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25005", "n": "AFP (정성)", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25006", "n": "HIV Ab (정성)", "v": 150.0, "grp": "장비 B", "mac": "m54", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25007", "n": "HBeAg (정성)", "v": 80.0, "grp": "장비 B", "mac": "m48", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25008", "n": "Anti-HBe (정성)", "v": 150.0, "grp": "장비 B", "mac": "m47", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41002", "n": "T3 (Triiodothyronine)", "v": 20.0, "grp": "장비 C", "mac": "m90", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41003", "n": "T4 (Thyroxine)", "v": 16.0, "grp": "장비 C", "mac": "m91", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41004", "n": "TSH", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41005", "n": "TSH (2)", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41006", "n": "TSH (3)", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41007", "n": "TSH (4)", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41008", "n": "TSH (5)", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41009", "n": "TSH (6)", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41010", "n": "Free T4", "v": 16.0, "grp": "장비 C", "mac": "m39", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41012", "n": "TSH neonatal (S)", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41013", "n": "T3 neonatal (S)", "v": 20.0, "grp": "장비 C", "mac": "m90", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41014", "n": "T4 neonatal (S)", "v": 16.0, "grp": "장비 C", "mac": "m91", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41015", "n": "Free T4 neonatal (S)", "v": 16.0, "grp": "장비 C", "mac": "m39", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41024", "n": "25-OH vitamin D", "v": 50.0, "grp": "장비 B", "mac": "m0", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41027", "n": "PTH-intact", "v": 20.0, "grp": "장비 C", "mac": "m82", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41092", "n": "LH (Luteinizing hormone)", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41093", "n": "LH (2)", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41094", "n": "LH (3)", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41095", "n": "LH (4)", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41096", "n": "LH (5)", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41097", "n": "FSH (Follicle stimulating hormone)", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41098", "n": "FSH (2)", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41099", "n": "FSH (3)", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41100", "n": "FSH (4)", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41101", "n": "FSH (5)", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41102", "n": "Prolactin", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41103", "n": "Prolactin (2)", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41104", "n": "Prolactin (3)", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41105", "n": "Prolactin (4)", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41106", "n": "Prolactin (5)", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41107", "n": "Prolactin (6)", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41108", "n": "Prolactin (7)", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "7회차", "cnt": 1}, {"c": "41110", "n": "Testosterone", "v": 20.0, "grp": "장비 C", "mac": "m97", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41112", "n": "β-HCG", "v": 11.0, "grp": "장비 C", "mac": "m106", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41114", "n": "Estradiol (E2)", "v": 20.0, "grp": "장비 C", "mac": "m34", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41129", "n": "Anti-HBc, total", "v": 50.0, "grp": "장비 B", "mac": "m10", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41130", "n": "Anti-HBc IgM", "v": 50.0, "grp": "장비 B", "mac": "m46", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41132", "n": "Anti-HAV IgM", "v": 75.0, "grp": "장비 B", "mac": "m45", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41144", "n": "CA15-3", "v": 20.0, "grp": "장비 C", "mac": "m23", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41148", "n": "CYFRA 21-1", "v": 20.0, "grp": "장비 C", "mac": "m29", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41158", "n": "Insulin", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41159", "n": "Insulin (2)", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41160", "n": "Insulin (3)", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41161", "n": "Insulin (4)", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41162", "n": "Insulin (5)", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41169", "n": "Insulin (Postprandial, 식후)", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "식후", "cnt": 1}, {"c": "41171", "n": "C-peptide (S)", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41172", "n": "C-peptide (2)", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41173", "n": "C-peptide (3)", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41174", "n": "C-peptide (4)", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41175", "n": "C-peptide (5)", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41192", "n": "C-peptide (식후)", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "식후", "cnt": 1}, {"c": "41195", "n": "Ferritin", "v": 50.0, "grp": "장비 C", "mac": "m36", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41197", "n": "Myoglobin (S)", "v": 50.0, "grp": "장비 D", "mac": "m73", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41201", "n": "IgE, total", "v": 11.0, "grp": "장비 C", "mac": "m57", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41459", "n": "FSH (6)", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41460", "n": "LH (6)", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41490", "n": "LH basal", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41491", "n": "FSH basal", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41999", "n": "HAV Ab IgG", "v": 75.0, "grp": "장비 B", "mac": "m44", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "64095", "n": "Osteocalcin(ECLIA)", "v": 10.0, "grp": "장비 C", "mac": "m76", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68001", "n": "[검진] Glucose", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "", "cnt": 1}, {"c": "68002", "n": "[검진] Cholesterol,total", "v": 5.0, "grp": "장비 F", "mac": "m99", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68003", "n": "[검진] HDL-cholesterol", "v": 5.0, "grp": "장비 F", "mac": "m52", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68004", "n": "[검진] Triglyceride (중성지방)", "v": 5.0, "grp": "장비 F", "mac": "m92", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68005", "n": "[검진] LDL-cholesterol (계산법)", "v": 15.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Cholesterol,total", "Triglyceride (TG)", "HDL-cholesterol"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68006", "n": "[검진] LDL-cholesterol", "v": 5.0, "grp": "장비 F", "mac": "m63", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68007", "n": "[검진] AST (GOT)", "v": 5.0, "grp": "장비 F", "mac": "m7", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68008", "n": "[검진] ALT (GPT)", "v": 9.0, "grp": "장비 F", "mac": "m3", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68009", "n": "[검진] GGT (γ-GTP)", "v": 6.0, "grp": "장비 F", "mac": "m41", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68010", "n": "[검진] Creatinine", "v": 8.0, "grp": "장비 F", "mac": "m28", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68011", "n": "[검진] eGFR (CKD-EPI)", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68012", "n": "[검진] HBsAg (정밀)", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68013", "n": "[검진] Anti-HBs (정밀)", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68019", "n": "[검진] AFP", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68022", "n": "[검진] HBsAg (정성)", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68023", "n": "[검진] Anti-HBs (정성)", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68029", "n": "[검진] Anti-HCV", "v": 70.0, "grp": "장비 B", "mac": "m51", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68041", "n": "[검진] eGFR (CKD-EPI) (부산전용)", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68042", "n": "[검진] Creatinine (부산전용)", "v": 8.0, "grp": "장비 F", "mac": "m28", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68043", "n": "[검진] AFP (정성)", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68044", "n": "[검진] eGFR (CKD-EPI) (속편한내과)", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "75563", "n": "HOMAβ-cell", "v": 25.0, "grp": "", "mac": "", "st": "계산항목", "cp": ["Glucose", "Insulin"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "81310", "n": "hs-CRP (high-sensitivity CRP)", "v": 5.0, "grp": "장비 C", "mac": "m105", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "81370", "n": "C-telopeptide (CTx)", "v": 10.0, "grp": "장비 C", "mac": "m20", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "89092", "n": "HOMA-IR", "v": 25.0, "grp": "", "mac": "", "st": "계산항목", "cp": ["Glucose", "Insulin"], "box": "", "ct": "", "tp": "", "cnt": 1}], "other": [{"c": "00026", "n": "Ammonia", "tube": "EDTA", "ct": "얼음에 담아 즉시 운반 · 채혈 후 빨리 원심분리(30분 이내 권장) · 용혈 주의"}, {"c": "21605", "n": "ACTH", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21606", "n": "ACTH (Basal)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21607", "n": "ACTH (15분)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21608", "n": "ACTH (30분)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21609", "n": "ACTH (60분)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21610", "n": "ACTH (90분)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21611", "n": "ACTH (120분)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21612", "n": "ACTH (180분)", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21382", "n": "QuantiFERON-TB Plus", "tube": "QFT 전용 채혈관", "ct": "전용 튜브 세트로 정해진 양만 채혈 · 채혈 직후 위아래로 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "21383", "n": "결핵균특이항원자극인터페론감마(ELISA)", "tube": "QFT 전용 채혈관", "ct": "전용 튜브 세트로 정해진 양만 채혈 · 채혈 직후 위아래로 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "21709", "n": "QuantiFERON-TB Plus(직원검진용)", "tube": "QFT 전용 채혈관", "ct": "전용 튜브 세트로 정해진 양만 채혈 · 채혈 직후 위아래로 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "21646", "n": "NK세포 활성자극 인터페론 감마", "tube": "NK 전용 채혈관", "ct": "전용 튜브 사용 · 채혈 직후 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "00078", "n": "Microalbumin (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00079", "n": "Creatinine (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00083", "n": "A/C ratio", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00117", "n": "Magnesium (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00266", "n": "Alcohol (urine) (부산경남전용)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00286", "n": "P/C ratio_구미강동병원전용", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00401", "n": "Protein, total (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00402", "n": "Microalbumin (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00403", "n": "Urea nitrogen (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00404", "n": "Creatinine (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00405", "n": "P/C ratio", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00408", "n": "Glucose (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00409", "n": "Uric acid (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00410", "n": "Amylase (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00411", "n": "Lipase (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00412", "n": "Calcium (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00413", "n": "Phosphorus (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00416", "n": "Sodium (Na) (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00417", "n": "Potassium (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00418", "n": "Chloride (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00423", "n": "Protein, total (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00424", "n": "Glucose (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00425", "n": "Magnesium (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00426", "n": "Urea nitrogen (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00427", "n": "Uric acid (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00428", "n": "Amylase (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00429", "n": "Calcium (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00430", "n": "Phosphorus (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00431", "n": "Sodium (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00432", "n": "Potassium (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00433", "n": "Chloride (RU)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "25014", "n": "C-peptide/Creatinine ratio", "tube": "소변 용기", "ct": "Random 소변으로 추정 – 확인 필요"}, {"c": "41179", "n": "C-peptide (24hU)", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "41198", "n": "Myoglobin (U)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00501", "n": "Protein, total (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00502", "n": "Albumin (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00503", "n": "Glucose (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00504", "n": "GGT (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00505", "n": "LDH (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00506", "n": "Amylase (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00508", "n": "Cholesterol (F),total", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00509", "n": "Triglyceride (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00518", "n": "Sodium (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00519", "n": "Potassium (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00520", "n": "Chloride (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00521", "n": "Uric acid (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00522", "n": "BUN (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00523", "n": "Creatinine (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00524", "n": "HDL-cholesterol (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00525", "n": "LDL-cholesterol (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21451", "n": "AFP (α-fetoprotein)(F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21452", "n": "CEA (Carcinoembryonic Ag)(F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21453", "n": "CA19-9 (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21457", "n": "CA125 (F)", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00118", "n": "Magnesium (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00510", "n": "Protein, total (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00511", "n": "Albumin (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00512", "n": "Glucose (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00513", "n": "LDH (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00514", "n": "Phosphorus (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00515", "n": "Sodium (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00516", "n": "Potassium (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00517", "n": "Chloride (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "21143", "n": "VZV IgG (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "21144", "n": "VZV IgM (CSF)", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "21458", "n": "Thyroglobulin (Lymph node)", "tube": "림프절 세척액", "ct": "세침흡인 후 세척액 · 검체 종류 기재"}], "dv": {"장비 F": 200, "장비 C": 150, "장비 B": 100, "장비 D": 200, "장비 A": 180, "장비 E": 150, "장비 G": 150, "수기": 0}};
+const D = {"sst": [{"c": "00001", "n": "Protein, total", "cat": "단백질·질소화합물검사", "v": 3.0, "grp": "장비 F", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00002", "n": "Albumin", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "m8", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00003", "n": "Globulin", "cat": "단백질·질소화합물검사", "v": 7.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Albumin", "Protein, total"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00004", "n": "A/G ratio", "cat": "단백질·질소화합물검사", "v": 7.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Albumin", "Protein, total"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00005", "n": "BUN (Blood urea nitrogen)", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "m12", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00006", "n": "Creatinine", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "m28", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00007", "n": "B/C ratio", "cat": "단백질·질소화합물검사", "v": 12.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["BUN (Blood urea nitrogen)", "Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00009", "n": "CCR (Creatinine clearance test)", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "소변 추가", "ct": "소변 검체 따로 필요", "tp": "", "cnt": 1}, {"c": "00010", "n": "Uric acid", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "m103", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00011", "n": "Glucose", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "", "cnt": 1}, {"c": "00012", "n": "Glucose (PP1)", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "PP1", "cnt": 1}, {"c": "00013", "n": "Glucose (PP2)", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "PP2", "cnt": 1}, {"c": "00015", "n": "OGTT(100g) -Pregnant woman", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 4}, {"c": "00016", "n": "Fructosamine", "cat": "당대사검사", "v": 6.0, "grp": "장비 C", "mac": "m40", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00018", "n": "Bilirubin, total", "cat": "단백질·질소화합물검사", "v": 6.0, "grp": "장비 F", "mac": "m88", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00019", "n": "Bilirubin, direct", "cat": "단백질·질소화합물검사", "v": 6.0, "grp": "장비 F", "mac": "m31", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00020", "n": "Bilirubin, indirect", "cat": "단백질·질소화합물검사", "v": 12.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Bilirubin, total", "Bilirubin, direct"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00021", "n": "AST (GOT)", "cat": "효소활성검사", "v": 5.0, "grp": "장비 F", "mac": "m7", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00022", "n": "ALT (GPT)", "cat": "효소활성검사", "v": 9.0, "grp": "장비 F", "mac": "m3", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00023", "n": "GGT (γ-GTP)", "cat": "효소활성검사", "v": 6.0, "grp": "장비 F", "mac": "m41", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00024", "n": "LAP (Leucine aminopeptidase)", "cat": "효소활성검사", "v": 8.0, "grp": "장비 F", "mac": "m61", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00025", "n": "ALP (Alkaline phosphatase)", "cat": "효소활성검사", "v": 8.0, "grp": "장비 F", "mac": "m2", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00029", "n": "LDH (Lactate dehydrogenase)", "cat": "효소활성검사", "v": 5.0, "grp": "장비 F", "mac": "m62", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00030", "n": "CK (Creatine kinase)", "cat": "효소활성검사", "v": 5.0, "grp": "장비 F", "mac": "m17", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00031", "n": "CK-MB", "cat": "효소활성검사", "v": 15.0, "grp": "장비 C", "mac": "m18", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00032", "n": "Troponin I (TnI)", "cat": "단백질·질소화합물검사", "v": 110.0, "grp": "장비 B", "mac": "m101", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00038", "n": "Amylase", "cat": "효소활성검사", "v": 3.0, "grp": "장비 F", "mac": "m4", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00039", "n": "Amylase creatinine clearance ratio (ACCR)", "cat": "효소활성검사", "v": 11.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Amylase", "Creatinine"], "box": "소변 추가", "ct": "소변 검체 따로 필요", "tp": "", "cnt": 1}, {"c": "00040", "n": "Lipase", "cat": "효소활성검사", "v": 3.0, "grp": "장비 F", "mac": "m65", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00041", "n": "Cholesterol,total", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m99", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00043", "n": "Triglyceride (TG)", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m92", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00044", "n": "HDL-cholesterol", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m52", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00045", "n": "LDL-cholesterol", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m63", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00046", "n": "Cardiac Risk Factor", "cat": "지질·영양 관련검사", "v": 10.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Cholesterol,total", "HDL-cholesterol"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00051", "n": "Apolipoprotein A-I", "cat": "지질·영양 관련검사", "v": 8.0, "grp": "장비 F", "mac": "m11", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00053", "n": "Apolipoprotein B", "cat": "지질·영양 관련검사", "v": 4.0, "grp": "장비 F", "mac": "m5", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00058", "n": "Lipoprotein (a) (LP(a))", "cat": "지질·영양 관련검사", "v": 6.0, "grp": "장비 F", "mac": "m67", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00059", "n": "Ionized calcium (Ca++)", "cat": "전해질검사", "v": 100.0, "grp": "장비 A", "mac": "m21", "st": "", "cp": null, "box": "", "ct": "공기에 닿으면 값이 변함 · 마개를 열지 말고 빨리 검사", "tp": "", "cnt": 1}, {"c": "00061", "n": "Calcium (Ca)", "cat": "전해질검사", "v": 6.0, "grp": "장비 F", "mac": "m25", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00062", "n": "Phosphorus (P)", "cat": "전해질검사", "v": 5.0, "grp": "장비 F", "mac": "m55", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00063", "n": "Sodium (Na)", "cat": "전해질검사", "v": 5.0, "grp": "장비 F", "mac": "m75", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00064", "n": "Potassium (K)", "cat": "전해질검사", "v": 5.0, "grp": "장비 F", "mac": "m60", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00065", "n": "Chloride (Cl)", "cat": "전해질검사", "v": 5.0, "grp": "장비 F", "mac": "m26", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00066", "n": "Anion GAP", "cat": "전해질검사", "v": 30.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Sodium (Na)", "Chloride (Cl)", "CO2, Total"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00067", "n": "CO2, Total", "cat": "전해질검사", "v": 20.0, "grp": "장비 C", "mac": "m89", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00069", "n": "Iron (Fe)", "cat": "전해질검사", "v": 12.0, "grp": "장비 F", "mac": "m59", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00070", "n": "UIBC", "cat": "전해질검사", "v": 12.0, "grp": "장비 F", "mac": "m102", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00071", "n": "TIBC", "cat": "전해질검사", "v": 24.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Iron (Fe)", "UIBC"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00072", "n": "Transferrin saturation", "cat": "전해질검사", "v": 24.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Iron (Fe)", "UIBC"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00077", "n": "OGTT (50g)", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 1}, {"c": "00090", "n": "ALP (소아)", "cat": "효소활성검사", "v": 8.0, "grp": "장비 F", "mac": "m2", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00094", "n": "eGFR", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00096", "n": "Cholesterol (Child),total", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m99", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00097", "n": "Triglyceride (Child)", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m92", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00098", "n": "OGTT(75g)-Pregnant woman", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 3}, {"c": "00099", "n": "OGTT (75g)", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "OGTT", "cnt": 2}, {"c": "00116", "n": "Magnesium (Mg)", "cat": "전해질검사", "v": 4.0, "grp": "장비 F", "mac": "m72", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00151", "n": "LDL-cholesterol (계산법)", "cat": "지질·영양 관련검사", "v": 15.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Cholesterol,total", "Triglyceride (TG)", "HDL-cholesterol"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00154", "n": "Calcium X Phosphorus", "cat": "전해질검사", "v": 11.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Calcium (Ca)", "Phosphorus (P)"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00155", "n": "Iron (Child)", "cat": "전해질검사", "v": 12.0, "grp": "장비 F", "mac": "m59", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00156", "n": "TIBC (Child)", "cat": "전해질검사", "v": 24.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Iron (Fe)", "UIBC"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00157", "n": "BUN (투석후)", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "m12", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00159", "n": "eGFR (CKD-EPI)", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00211", "n": "Digoxin (Dinoxin, Lanoxin)", "cat": "약물검사", "v": 20.0, "grp": "장비 C", "mac": "m33", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00220", "n": "Lithium (Li, 리튬)", "cat": "중금속검사", "v": 100.0, "grp": "장비 A", "mac": "m66", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00221", "n": "Methotrexate, MTX (Celonitin)", "cat": "약물검사", "v": 100.0, "grp": "장비 B", "mac": "m71", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00234", "n": "Alcohol (Ethanol)", "cat": "유해물. 유기용제 검사(Hazardous agents·Organic solvents toxicology)", "v": 4.0, "grp": "장비 C", "mac": "", "st": "", "cp": null, "box": "", "ct": "채혈 부위 알코올 소독 금지 · 마개를 열지 말고 그대로 보냄", "tp": "", "cnt": 1}, {"c": "00283", "n": "Cystatin C", "cat": "혈청단백검사", "v": 8.0, "grp": "장비 F", "mac": "m30", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00287", "n": "FIB-4 Index", "cat": "효소활성검사", "v": 14.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["AST (GOT)", "ALT (GPT)"], "box": "EDTA 추가", "ct": "혈소판 수치는 EDTA 검체(CBC)로 따로 필요", "tp": "", "cnt": 1}, {"c": "00326", "n": "Glycated Albumin", "cat": "당대사검사", "v": 12.0, "grp": "장비 F", "mac": "m43", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00414", "n": "Corrected Ca", "cat": "전해질검사", "v": 10.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Calcium (Ca)", "Albumin"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00421", "n": "Urea clearance", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["BUN (Blood urea nitrogen)"], "box": "소변 추가", "ct": "소변 검체 따로 필요", "tp": "", "cnt": 1}, {"c": "00528", "n": "BUN (투석후)", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "m12", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00703", "n": "MAST Allergy Integrated panel", "cat": "알레르기검사", "v": 200.0, "grp": "장비 G", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00706", "n": "C3", "cat": "혈청단백검사", "v": 10.0, "grp": "장비 C", "mac": "m14", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00708", "n": "C4", "cat": "혈청단백검사", "v": 10.0, "grp": "장비 C", "mac": "m15", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "00719", "n": "IgA", "cat": "혈청단백검사", "v": 10.0, "grp": "장비 C", "mac": "m56", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "01024", "n": "ALB (BCP)", "cat": "단백질·질소화합물검사", "v": 4.0, "grp": "장비 F", "mac": "m8", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "01025", "n": "GA", "cat": "당대사검사", "v": 12.0, "grp": "장비 F", "mac": "m43", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21001", "n": "HBsAg (정성)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21002", "n": "Anti-HBs (정성)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21026", "n": "CRP (정성)", "cat": "감염증의 혈청반응검사", "v": 3.0, "grp": "장비 F", "mac": "m19", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21027", "n": "CRP (정량)", "cat": "감염증의 혈청반응검사", "v": 3.0, "grp": "장비 F", "mac": "m19", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21029", "n": "ASO (정성)", "cat": "감염증의 혈청반응검사", "v": 3.0, "grp": "장비 F", "mac": "m6", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21030", "n": "ASO (정량)", "cat": "감염증의 혈청반응검사", "v": 3.0, "grp": "장비 F", "mac": "m6", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21031", "n": "RF (정성)", "cat": "자가항체검사", "v": 5.0, "grp": "장비 F", "mac": "m83", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21032", "n": "RF (정량)", "cat": "자가항체검사", "v": 5.0, "grp": "장비 F", "mac": "m83", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21061", "n": "Widal test", "cat": "감염증의 혈청반응검사", "v": 200.0, "grp": "수기", "mac": "", "st": "수기", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21101", "n": "HBsAg (정밀)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21102", "n": "Anti-HBs (정밀)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21103", "n": "HBeAg", "cat": "간염검사", "v": 80.0, "grp": "장비 B", "mac": "m48", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21104", "n": "Anti-HBe", "cat": "간염검사", "v": 150.0, "grp": "장비 B", "mac": "m47", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21106", "n": "Mycoplasma pneumoniae IgG", "cat": "감염증의 혈청반응검사", "v": 20.0, "grp": "장비 E", "mac": "m68", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21107", "n": "Mycoplasma pneumoniae IgM", "cat": "감염증의 혈청반응검사", "v": 20.0, "grp": "장비 E", "mac": "m69", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21111", "n": "Anti-HCV", "cat": "간염검사", "v": 70.0, "grp": "장비 B", "mac": "m51", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21112", "n": "HIV Ag/Ab", "cat": "감염증의 혈청반응검사", "v": 150.0, "grp": "장비 B", "mac": "m54", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21123", "n": "Rubella virus IgG", "cat": "바이러스 항원·항체검사", "v": 70.0, "grp": "장비 B", "mac": "m86", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21124", "n": "Rubella virus IgM", "cat": "바이러스 항원·항체검사", "v": 70.0, "grp": "장비 B", "mac": "m87", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21141", "n": "VZV IgG", "cat": "바이러스 항원·항체검사", "v": 20.0, "grp": "장비 E", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21142", "n": "VZV IgM", "cat": "바이러스 항원·항체검사", "v": 20.0, "grp": "장비 E", "mac": "", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21267", "n": "Anti-CCP Ab", "cat": "자가항체검사", "v": 50.0, "grp": "장비 B", "mac": "m9", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21295", "n": "RPR 정밀", "cat": "감염증의 혈청반응검사", "v": 17.0, "grp": "장비 F", "mac": "m85", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21296", "n": "TPLA 정밀", "cat": "감염증의 혈청반응검사", "v": 13.0, "grp": "장비 F", "mac": "m94", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21299", "n": "Procalcitonin", "cat": "감염증의 혈청반응검사", "v": 150.0, "grp": "장비 D", "mac": "m77", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21407", "n": "PIVKA-II", "cat": "종양표지자검사", "v": 100.0, "grp": "장비 B", "mac": "m78", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21416", "n": "Antithyroglobulin Ab", "cat": "갑상선기능검사", "v": 11.0, "grp": "장비 C", "mac": "m93", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21417", "n": "Anti-TPO Ab", "cat": "갑상선기능검사", "v": 11.0, "grp": "장비 C", "mac": "m70", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21429", "n": "AFP (α-fetoprotein)", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21430", "n": "CEA (Carcinoembryonic Ag)", "cat": "종양표지자검사", "v": 11.0, "grp": "장비 C", "mac": "m16", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21434", "n": "CA19-9", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m24", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21435", "n": "CA125", "cat": "종양표지자검사", "v": 11.0, "grp": "장비 C", "mac": "m22", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21438", "n": "PSA (Prostate specific Ag)", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m80", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21445", "n": "Thyroglobulin", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m98", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21541", "n": "Transferrin", "cat": "혈청단백검사", "v": 13.0, "grp": "장비 C", "mac": "m100", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21565", "n": "NT-pro-BNP", "cat": "기타", "v": 10.0, "grp": "장비 C", "mac": "m74", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21579", "n": "Vitamin B12 (Cyanocobalamin)", "cat": "비타민검사", "v": 50.0, "grp": "장비 B", "mac": "m104", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21580", "n": "Folate (Folic acid)", "cat": "비타민검사", "v": 50.0, "grp": "장비 B", "mac": "m37", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21581", "n": "Free PSA", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m38", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21598", "n": "Anti-TSHR Ab", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m96", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21613", "n": "Cortisol (Compound F)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21614", "n": "Cortisol (PM)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "PM", "cnt": 1}, {"c": "21615", "n": "Cortisol (Basal)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21616", "n": "Cortisol (30분)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "30분", "cnt": 1}, {"c": "21617", "n": "Cortisol (60분)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "60분", "cnt": 1}, {"c": "21618", "n": "Cortisol (90분)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "90분", "cnt": 1}, {"c": "21619", "n": "Cortisol (120분)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "120분", "cnt": 1}, {"c": "21620", "n": "Cortisol (180분)", "cat": "부신피질기능검사", "v": 20.0, "grp": "장비 C", "mac": "m27", "st": "", "cp": null, "box": "", "ct": "", "tp": "180분", "cnt": 1}, {"c": "21621", "n": "DHEA-Sulfate (DHEA-S)", "cat": "생식샘태반기능검사", "v": 10.0, "grp": "장비 C", "mac": "m32", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21623", "n": "Free PSA/PSA ratio", "cat": "종양표지자검사", "v": 40.0, "grp": "장비 C", "mac": "", "st": "계산항목", "cp": ["Free PSA", "PSA (Prostate specific Ag)"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21626", "n": "HE4", "cat": "종양표지자검사", "v": 10.0, "grp": "장비 C", "mac": "m53", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21638", "n": "ROMA (난소암 위험도)", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m84", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21639", "n": "ROMA(난소암 위험도)-폐경 전", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m84", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "21640", "n": "ROMA(난소암 위험도)-폐경 후", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m84", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25001", "n": "PSA (PHI)", "cat": "종양표지자검사", "v": 50.0, "grp": "장비 D", "mac": "m81", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25005", "n": "AFP (정성)", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25006", "n": "HIV Ab (정성)", "cat": "감염증의 혈청반응검사", "v": 150.0, "grp": "장비 B", "mac": "m54", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25007", "n": "HBeAg (정성)", "cat": "간염검사", "v": 80.0, "grp": "장비 B", "mac": "m48", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "25008", "n": "Anti-HBe (정성)", "cat": "간염검사", "v": 150.0, "grp": "장비 B", "mac": "m47", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41002", "n": "T3 (Triiodothyronine)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m90", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41003", "n": "T4 (Thyroxine)", "cat": "갑상선기능검사", "v": 16.0, "grp": "장비 C", "mac": "m91", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41004", "n": "TSH", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41005", "n": "TSH (2)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41006", "n": "TSH (3)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41007", "n": "TSH (4)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41008", "n": "TSH (5)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41009", "n": "TSH (6)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41010", "n": "Free T4", "cat": "갑상선기능검사", "v": 16.0, "grp": "장비 C", "mac": "m39", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41012", "n": "TSH neonatal (S)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m95", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41013", "n": "T3 neonatal (S)", "cat": "갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m90", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41014", "n": "T4 neonatal (S)", "cat": "갑상선기능검사", "v": 16.0, "grp": "장비 C", "mac": "m91", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41015", "n": "Free T4 neonatal (S)", "cat": "갑상선기능검사", "v": 16.0, "grp": "장비 C", "mac": "m39", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41024", "n": "25-OH vitamin D", "cat": "골대사관련검사", "v": 50.0, "grp": "장비 B", "mac": "m0", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41027", "n": "PTH-intact", "cat": "부갑상선기능검사", "v": 20.0, "grp": "장비 C", "mac": "m82", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41092", "n": "LH (Luteinizing hormone)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41093", "n": "LH (2)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41094", "n": "LH (3)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41095", "n": "LH (4)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41096", "n": "LH (5)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41097", "n": "FSH (Follicle stimulating hormone)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41098", "n": "FSH (2)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41099", "n": "FSH (3)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41100", "n": "FSH (4)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41101", "n": "FSH (5)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41102", "n": "Prolactin", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41103", "n": "Prolactin (2)", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41104", "n": "Prolactin (3)", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41105", "n": "Prolactin (4)", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41106", "n": "Prolactin (5)", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41107", "n": "Prolactin (6)", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41108", "n": "Prolactin (7)", "cat": "뇌하수체기능검사", "v": 11.0, "grp": "장비 C", "mac": "m79", "st": "", "cp": null, "box": "", "ct": "", "tp": "7회차", "cnt": 1}, {"c": "41110", "n": "Testosterone", "cat": "생식샘태반기능검사", "v": 20.0, "grp": "장비 C", "mac": "m97", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41112", "n": "β-HCG", "cat": "생식샘태반기능검사", "v": 11.0, "grp": "장비 C", "mac": "m106", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41114", "n": "Estradiol (E2)", "cat": "생식샘태반기능검사", "v": 20.0, "grp": "장비 C", "mac": "m34", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41129", "n": "Anti-HBc, total", "cat": "간염검사", "v": 50.0, "grp": "장비 B", "mac": "m10", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41130", "n": "Anti-HBc IgM", "cat": "간염검사", "v": 50.0, "grp": "장비 B", "mac": "m46", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41132", "n": "Anti-HAV IgM", "cat": "간염검사", "v": 75.0, "grp": "장비 B", "mac": "m45", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41144", "n": "CA15-3", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m23", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41148", "n": "CYFRA 21-1", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m29", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41158", "n": "Insulin", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41159", "n": "Insulin (2)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41160", "n": "Insulin (3)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41161", "n": "Insulin (4)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41162", "n": "Insulin (5)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41169", "n": "Insulin (Postprandial, 식후)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m58", "st": "", "cp": null, "box": "", "ct": "", "tp": "식후", "cnt": 1}, {"c": "41171", "n": "C-peptide (S)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41172", "n": "C-peptide (2)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "2회차", "cnt": 1}, {"c": "41173", "n": "C-peptide (3)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "3회차", "cnt": 1}, {"c": "41174", "n": "C-peptide (4)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "4회차", "cnt": 1}, {"c": "41175", "n": "C-peptide (5)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "5회차", "cnt": 1}, {"c": "41192", "n": "C-peptide (식후)", "cat": "췌장·소화관기능검사", "v": 20.0, "grp": "장비 C", "mac": "m13", "st": "", "cp": null, "box": "", "ct": "", "tp": "식후", "cnt": 1}, {"c": "41195", "n": "Ferritin", "cat": "종양표지자검사", "v": 50.0, "grp": "장비 C", "mac": "m36", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41197", "n": "Myoglobin (S)", "cat": "단백질·질소화합물검사", "v": 50.0, "grp": "장비 D", "mac": "m73", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41201", "n": "IgE, total", "cat": "알레르기검사", "v": 11.0, "grp": "장비 C", "mac": "m57", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41459", "n": "FSH (6)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41460", "n": "LH (6)", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "6회차", "cnt": 1}, {"c": "41490", "n": "LH basal", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m64", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41491", "n": "FSH basal", "cat": "뇌하수체기능검사", "v": 20.0, "grp": "장비 C", "mac": "m35", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "41999", "n": "HAV Ab IgG", "cat": "간염검사", "v": 75.0, "grp": "장비 B", "mac": "m44", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "64095", "n": "Osteocalcin(ECLIA)", "cat": "골대사관련검사", "v": 10.0, "grp": "장비 C", "mac": "m76", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68001", "n": "[검진] Glucose", "cat": "당대사검사", "v": 5.0, "grp": "장비 F", "mac": "m42", "st": "", "cp": null, "box": "NaF 권장", "ct": "SST로 보낼 경우 채혈 후 빨리 원심분리 (시간이 지나면 혈당이 떨어짐) · 정확한 결과가 필요하면 NaF 튜브로 따로 채혈", "tp": "", "cnt": 1}, {"c": "68002", "n": "[검진] Cholesterol,total", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m99", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68003", "n": "[검진] HDL-cholesterol", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m52", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68004", "n": "[검진] Triglyceride (중성지방)", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m92", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68005", "n": "[검진] LDL-cholesterol (계산법)", "cat": "지질·영양 관련검사", "v": 15.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Cholesterol,total", "Triglyceride (TG)", "HDL-cholesterol"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68006", "n": "[검진] LDL-cholesterol", "cat": "지질·영양 관련검사", "v": 5.0, "grp": "장비 F", "mac": "m63", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68007", "n": "[검진] AST (GOT)", "cat": "효소활성검사", "v": 5.0, "grp": "장비 F", "mac": "m7", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68008", "n": "[검진] ALT (GPT)", "cat": "효소활성검사", "v": 9.0, "grp": "장비 F", "mac": "m3", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68009", "n": "[검진] GGT (γ-GTP)", "cat": "효소활성검사", "v": 6.0, "grp": "장비 F", "mac": "m41", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68010", "n": "[검진] Creatinine", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "m28", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68011", "n": "[검진] eGFR (CKD-EPI)", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68012", "n": "[검진] HBsAg (정밀)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68013", "n": "[검진] Anti-HBs (정밀)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68019", "n": "[검진] AFP", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68022", "n": "[검진] HBsAg (정성)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m50", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68023", "n": "[검진] Anti-HBs (정성)", "cat": "간염검사", "v": 125.0, "grp": "장비 B", "mac": "m49", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68029", "n": "[검진] Anti-HCV", "cat": "간염검사", "v": 70.0, "grp": "장비 B", "mac": "m51", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68041", "n": "[검진] eGFR (CKD-EPI) (부산전용)", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68042", "n": "[검진] Creatinine (부산전용)", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "m28", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68043", "n": "[검진] AFP (정성)", "cat": "종양표지자검사", "v": 20.0, "grp": "장비 C", "mac": "m1", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "68044", "n": "[검진] eGFR (CKD-EPI) (속편한내과)", "cat": "단백질·질소화합물검사", "v": 8.0, "grp": "장비 F", "mac": "", "st": "계산항목", "cp": ["Creatinine"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "75563", "n": "HOMAβ-cell", "cat": "기타", "v": 25.0, "grp": "", "mac": "", "st": "계산항목", "cp": ["Glucose", "Insulin"], "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "81310", "n": "hs-CRP (high-sensitivity CRP)", "cat": "감염증의 혈청반응검사", "v": 5.0, "grp": "장비 C", "mac": "m105", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "81370", "n": "C-telopeptide (CTx)", "cat": "골대사관련검사", "v": 10.0, "grp": "장비 C", "mac": "m20", "st": "", "cp": null, "box": "", "ct": "", "tp": "", "cnt": 1}, {"c": "89092", "n": "HOMA-IR", "cat": "기타", "v": 25.0, "grp": "", "mac": "", "st": "계산항목", "cp": ["Glucose", "Insulin"], "box": "", "ct": "", "tp": "", "cnt": 1}], "other": [{"c": "00026", "n": "Ammonia", "cat": "단백질·질소화합물검사", "tube": "EDTA", "ct": "얼음에 담아 즉시 운반 · 채혈 후 빨리 원심분리(30분 이내 권장) · 용혈 주의"}, {"c": "21605", "n": "ACTH", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21606", "n": "ACTH (Basal)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21607", "n": "ACTH (15분)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21608", "n": "ACTH (30분)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21609", "n": "ACTH (60분)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21610", "n": "ACTH (90분)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21611", "n": "ACTH (120분)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21612", "n": "ACTH (180분)", "cat": "뇌하수체기능검사", "tube": "EDTA", "ct": "채혈 후 냉장 · 빨리 원심분리해 혈장 분리 후 냉동"}, {"c": "21382", "n": "QuantiFERON-TB Plus", "cat": "감염증의 혈청반응검사", "tube": "QFT 전용 채혈관", "ct": "전용 튜브 세트로 정해진 양만 채혈 · 채혈 직후 위아래로 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "21383", "n": "결핵균특이항원자극인터페론감마(ELISA)", "cat": "감염증의 혈청반응검사", "tube": "QFT 전용 채혈관", "ct": "전용 튜브 세트로 정해진 양만 채혈 · 채혈 직후 위아래로 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "21709", "n": "QuantiFERON-TB Plus(직원검진용)", "cat": "감염증의 혈청반응검사", "tube": "QFT 전용 채혈관", "ct": "전용 튜브 세트로 정해진 양만 채혈 · 채혈 직후 위아래로 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "21646", "n": "NK세포 활성자극 인터페론 감마", "cat": "혈청단백검사", "tube": "NK 전용 채혈관", "ct": "전용 튜브 사용 · 채혈 직후 섞기 · 실온 보관 · 배양 시작 시간 기준 확인"}, {"c": "00078", "n": "Microalbumin (RU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00079", "n": "Creatinine (RU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00083", "n": "A/C ratio", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00117", "n": "Magnesium (24hU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00266", "n": "Alcohol (urine) (부산경남전용)", "cat": "유해물. 유기용제 검사(Hazardous agents·Organic solvents toxicology)", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00286", "n": "P/C ratio_구미강동병원전용", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00401", "n": "Protein, total (24hU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00402", "n": "Microalbumin (24hU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00403", "n": "Urea nitrogen (24hU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00404", "n": "Creatinine (24hU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00405", "n": "P/C ratio", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00408", "n": "Glucose (24hU)", "cat": "당대사검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00409", "n": "Uric acid (24hU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00410", "n": "Amylase (24hU)", "cat": "효소활성검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00411", "n": "Lipase (RU)", "cat": "효소활성검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00412", "n": "Calcium (24hU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00413", "n": "Phosphorus (24hU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00416", "n": "Sodium (Na) (24hU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00417", "n": "Potassium (24hU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00418", "n": "Chloride (24hU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "00423", "n": "Protein, total (RU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00424", "n": "Glucose (RU)", "cat": "당대사검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00425", "n": "Magnesium (RU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00426", "n": "Urea nitrogen (RU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00427", "n": "Uric acid (RU)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00428", "n": "Amylase (RU)", "cat": "효소활성검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00429", "n": "Calcium (RU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00430", "n": "Phosphorus (RU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00431", "n": "Sodium (RU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00432", "n": "Potassium (RU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00433", "n": "Chloride (RU)", "cat": "전해질검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "25014", "n": "C-peptide/Creatinine ratio", "cat": "췌장·소화관기능검사", "tube": "소변 용기", "ct": "Random 소변으로 추정 – 확인 필요"}, {"c": "41179", "n": "C-peptide (24hU)", "cat": "췌장·소화관기능검사", "tube": "소변 용기", "ct": "24시간 동안 모은 소변 전량의 총량(mL)을 기록하고 일부만 보냄 · 보존제 여부 확인"}, {"c": "41198", "n": "Myoglobin (U)", "cat": "단백질·질소화합물검사", "tube": "소변 용기", "ct": "Random 소변 · 깨끗한 소변 용기"}, {"c": "00501", "n": "Protein, total (F)", "cat": "단백질·질소화합물검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00502", "n": "Albumin (F)", "cat": "단백질·질소화합물검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00503", "n": "Glucose (F)", "cat": "당대사검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00504", "n": "GGT (F)", "cat": "효소활성검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00505", "n": "LDH (F)", "cat": "효소활성검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00506", "n": "Amylase (F)", "cat": "효소활성검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00508", "n": "Cholesterol (F),total", "cat": "지질·영양 관련검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00509", "n": "Triglyceride (F)", "cat": "지질·영양 관련검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00518", "n": "Sodium (F)", "cat": "전해질검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00519", "n": "Potassium (F)", "cat": "전해질검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00520", "n": "Chloride (F)", "cat": "전해질검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00521", "n": "Uric acid (F)", "cat": "단백질·질소화합물검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00522", "n": "BUN (F)", "cat": "단백질·질소화합물검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00523", "n": "Creatinine (F)", "cat": "단백질·질소화합물검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00524", "n": "HDL-cholesterol (F)", "cat": "지질·영양 관련검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00525", "n": "LDL-cholesterol (F)", "cat": "지질·영양 관련검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21451", "n": "AFP (α-fetoprotein)(F)", "cat": "종양표지자검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21452", "n": "CEA (Carcinoembryonic Ag)(F)", "cat": "종양표지자검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21453", "n": "CA19-9 (F)", "cat": "종양표지자검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "21457", "n": "CA125 (F)", "cat": "종양표지자검사", "tube": "멸균 용기(체액)", "ct": "멸균 용기 · 체액 종류(흉수·복수·관절액 등) 기재"}, {"c": "00118", "n": "Magnesium (CSF)", "cat": "전해질검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00510", "n": "Protein, total (CSF)", "cat": "단백질·질소화합물검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00511", "n": "Albumin (CSF)", "cat": "단백질·질소화합물검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00512", "n": "Glucose (CSF)", "cat": "당대사검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00513", "n": "LDH (CSF)", "cat": "효소활성검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00514", "n": "Phosphorus (CSF)", "cat": "전해질검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00515", "n": "Sodium (CSF)", "cat": "전해질검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00516", "n": "Potassium (CSF)", "cat": "전해질검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "00517", "n": "Chloride (CSF)", "cat": "전해질검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "21143", "n": "VZV IgG (CSF)", "cat": "바이러스 항원·항체검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "21144", "n": "VZV IgM (CSF)", "cat": "바이러스 항원·항체검사", "tube": "멸균 튜브(CSF)", "ct": "멸균 튜브 · 빨리 운반"}, {"c": "21458", "n": "Thyroglobulin (Lymph node)", "cat": "갑상선기능검사", "tube": "림프절 세척액", "ct": "세침흡인 후 세척액 · 검체 종류 기재"}], "dv": {"장비 F": 200, "장비 C": 150, "장비 B": 100, "장비 D": 200, "장비 A": 180, "장비 E": 150, "장비 G": 150, "수기": 0}};
+const HCT = 50, MARGIN = 10, CAP = 5;           // 계산 기준 (고정)
+const FACTOR = (1 / (1 - HCT / 100)) * (1 + MARGIN / 100);
 const SST = D.sst, OTH = D.other, DV = D.dv;
 SST.forEach(t => t.kind = 'sst');
 OTH.forEach(t => t.kind = 'oth');
 const ALL = SST.concat(OTH);
 const byCode = new Map(ALL.map(t => [t.c, t]));
-const KEY = 'sst-calc-public-v1';
+const KEY = 'sst-calc-public-v2';
 
-let state = { sel: [], hct: 50, margin: 10, cap: 5 };
+let state = { sel: [] };
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (s && Array.isArray(s.sel)) state.sel = s.sel.filter(c => byCode.has(c));
@@ -237,74 +258,50 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const fmt = v => (Math.round(v * 10) / 10).toLocaleString('ko-KR');
 const norm = s => String(s).toLowerCase().replace(/[\s\-_(),.\[\]·/]/g, '');
+const isSel = c => state.sel.includes(c);
 
-function comps(t){
-  const m = /구성 검사:\s*(.+?)\s*\(필요량/.exec(t.note || '');
-  return m ? m[1].split(' + ').map(s => s.trim()) : null;
-}
-function baseOf(name){
-  return SST.find(x => x.mac === name && x.st !== '계산항목') || SST.find(x => x.n === name && x.st !== '계산항목');
-}
-const needsCheck = t => false;
-
-/* 계산 규칙
-   1) 직접 측정 검사: 각자의 필요량을 더함
-   2) 계산 항목(Globulin, eGFR 등): 구성 검사로 풀어서 더하되, 이미 담긴 검사와 겹치면 한 번만
-   3) 사용된 장비 묶음마다 Dead volume을 한 번씩 더함
-   4) 혈청 합계 × 전혈 환산 배수 → 0.5 mL 단위로 올림 */
+/* ---------- 계산 ---------- */
+const comps = t => t.cp || null;
+const baseOf = name => SST.find(x => x.n === name && x.st !== '계산항목');
 const ORDER = ['', 'PP1', 'PP2', '식후', 'PM', '30분', '60분', '90분', '120분', '180분', '2회차', '3회차', '4회차', '5회차', '6회차', '7회차'];
-function calcDraw(tests, factor, cap){
-  const items = [], used = new Set(), warn = new Map();
-  const direct = tests.filter(t => t.st !== '계산항목' && t.st !== '검체지수');
-  // 장비에서 한 번에 측정하는 코드는 같은 튜브 안에서 한 번만 센다
-  direct.forEach(t => {
+
+function calcDraw(tests){
+  const items = [], used = new Set();
+  const direct = tests.filter(t => t.st !== '계산항목');
+  direct.forEach(t => {                       // 장비에서 한 번에 측정하는 코드는 같은 튜브 안에서 한 번만
     const k = t.mac || t.c;
-    if (used.has(k)) { items.push({ c: t.c, n: t.n, v: 0, grp: t.grp, dup: true }); return; }
+    if (used.has(k)) { items.push({ n: t.n, v: 0, grp: t.grp, dup: true }); return; }
     used.add(k);
-    items.push({ c: t.c, n: t.n, v: t.v, grp: t.grp });
-    if (t.v == null) warn.set(t.c, t.n);
+    items.push({ n: t.n, v: t.v, grp: t.grp });
   });
-  tests.filter(t => t.st === '계산항목').forEach(t => {
-    const cs = comps(t), bs = cs ? cs.map(baseOf) : null;
-    if (!bs || bs.some(b => !b)) {
-      items.push({ c: t.c, n: t.n, v: t.v, grp: t.grp });
-      if (t.v == null) warn.set(t.c, t.n);
-      return;
-    }
+  tests.filter(t => t.st === '계산항목').forEach(t => {   // 계산항목은 구성 검사로 풀어서
+    const bs = (comps(t) || []).map(baseOf);
+    if (!bs.length || bs.some(b => !b)) { items.push({ n: t.n, v: t.v, grp: t.grp }); return; }
     bs.forEach(b => {
       const k = b.mac || b.c;
       if (used.has(k)) return;
       used.add(k);
-      items.push({ c: b.c, n: b.n, v: b.v, grp: b.grp, via: t.n });
-      if (b.v == null) warn.set(b.c, b.n);
+      items.push({ n: b.n, v: b.v, grp: b.grp, via: t.n });
     });
   });
   const testSum = items.reduce((a, i) => a + (i.v || 0), 0);
-  const grps = [...new Set(items.map(i => i.grp).filter(Boolean))];
-  const dead = grps.map(g => ({ g, v: DV[g] ?? 0 }));
-  const deadSum = dead.reduce((a, d) => a + d.v, 0);
-  const serum = testSum + deadSum;
-  const raw = serum * factor / 1000;
+  const dead = [...new Set(items.map(i => i.grp).filter(Boolean))].map(g => ({ g, v: DV[g] ?? 0 }));
+  const serum = testSum + dead.reduce((a, d) => a + d.v, 0);
+  const raw = serum * FACTOR / 1000;
   const blood = serum > 0 ? Math.max(0.5, Math.ceil(raw / 0.5) * 0.5) : 0;
-  const tubes = blood > 0 ? Math.ceil(blood / cap) : 0;
-  return { items, testSum, dead, deadSum, serum, raw, blood, tubes, warn };
+  return { items, dead, serum, raw, blood, tubes: blood > 0 ? Math.ceil(blood / CAP) : 0 };
 }
 function calc(){
   const sel = state.sel.map(c => byCode.get(c)).filter(Boolean);
   const sst = sel.filter(t => t.kind === 'sst');
-  const hct = Number(state.hct) || 50, margin = Number.isFinite(+state.margin) ? +state.margin : 10;
-  const factor = (1 / (1 - hct / 100)) * (1 + margin / 100);
-  const cap = Number(state.cap) || 5;
   const groups = new Map();
-  sst.forEach(t => {
+  sst.forEach(t => {                          // 채혈 시점이 같으면 한 튜브
     const k = t.tp === 'OGTT' ? `OGTT:${t.c}` : (t.tp || '');
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(t);
   });
-  const warn = new Map();
   const draws = [...groups].map(([k, ts]) => {
-    const d = calcDraw(ts, factor, cap);
-    d.warn.forEach((v, c) => warn.set(c, v));
+    const d = calcDraw(ts);
     const og = k.startsWith('OGTT:');
     d.mult = og ? (ts[0].cnt || 1) : 1;
     d.name = og ? `${ts[0].n} · ${d.mult}회 채혈` : (k === '' ? '기본 채혈' : `${k} 채혈`);
@@ -313,67 +310,10 @@ function calc(){
     return d;
   }).filter(d => d.serum > 0).sort((a, b) => a.ord - b.ord);
   const sum = f => draws.reduce((a, d) => a + f(d) * d.mult, 0);
-  return { sel, sst, draws, serum: sum(d => d.serum), blood: sum(d => d.blood), tubes: sum(d => d.tubes),
-    factor, hct, margin, cap, warn: [...warn.values()] };
+  return { sel, sst, draws, serum: sum(d => d.serum), blood: sum(d => d.blood), tubes: sum(d => d.tubes) };
 }
 
-function volLabel(t){
-  if (t.kind === 'oth') return t.tube;
-  if (t.cnt > 1 && t.v != null) return `${fmt(t.v)} µL × ${t.cnt}회`;
-  if (t.st === '검체지수') return '추가 불필요';
-  if (t.st === '계산항목') return t.v == null ? '계산' : `${fmt(t.v)} µL`;
-  if (t.v == null) return '미등록';
-  return `${fmt(t.v)} µL`;
-}
-
-function renderResults(){
-  const q = $('q').value.trim();
-  $('clear').hidden = !q;
-  const box = $('results');
-  if (!q) { box.hidden = true; box.innerHTML = ''; return; }
-  const nq = norm(q);
-  const scored = [];
-  for (const t of ALL) {
-    let s = -1;
-    if (t.c === q) s = 0;
-    else if (t.c.startsWith(q)) s = 1;
-    else if (norm(t.n).startsWith(nq)) s = 2;
-    else if (norm(t.n).includes(nq)) s = 3;
-    if (s >= 0) scored.push([s, t]);
-  }
-  scored.sort((a, b) => a[0] - b[0] || a[1].c.localeCompare(b[1].c));
-  const list = scored.slice(0, 40).map(x => x[1]);
-  box.hidden = false;
-  if (!list.length) {
-    box.innerHTML = `<div class="res-note">“${esc(q)}”에 맞는 검사가 없습니다. 본사 의뢰 검사이거나 이 계산기에 없는 검사일 수 있으니, 검사안내책자를 확인하거나 센터로 문의해주세요.</div>`;
-    return;
-  }
-  box.innerHTML = list.map(t => {
-    const on = state.sel.includes(t.c);
-    return `<button class="res" type="button" data-c="${t.c}" aria-pressed="${on}">
-      <span class="code">${t.c}</span>
-      <span class="nm">${esc(t.n)}</span>
-      <span class="tag ${t.kind === 'oth' ? 'other' : ''}">${esc(volLabel(t))}</span>
-      <span class="mark" aria-hidden="true">✓</span>
-    </button>`;
-  }).join('') + (scored.length > 40 ? `<div class="res-note">결과가 ${scored.length}건입니다. 더 구체적으로 입력하면 좁혀집니다.</div>` : '');
-}
-
-function metaOf(t){
-  const lines = [];
-  if (t.st === '계산항목') {
-    const cs = comps(t);
-    lines.push({ txt: cs ? `${cs.join(' + ')} 결과로 계산` : '계산 항목' });
-  } else if (t.st === '검체지수') lines.push({ txt: '검체 상태 지수 · 다른 검사와 같은 혈청으로 확인' });
-  else if (t.st === '수기') lines.push({ txt: '수기 검사' });
-  if (t.v == null && t.st !== '검체지수') lines.push({ txt: '필요량 미등록 · 센터에 문의', warn: true });
-  else if (needsCheck(t)) lines.push({ txt: '필요량 재확인 중인 항목', warn: true });
-  if (t.tp) lines.push({ txt: t.tp === 'OGTT' ? `${t.cnt}회 채혈 · 회마다 SST 따로` : `${t.tp} 채혈 · SST 따로` });
-  if (t.box) lines.push({ txt: `${t.box} · 아래 용기 안내 참고`, warn: true });
-  else if (t.ct) lines.push({ txt: t.ct });
-  return lines;
-}
-
+/* ---------- 용기 안내 ---------- */
 const BOX = { 'NaF 권장': 'NaF 튜브 (권장)', 'EDTA 추가': 'EDTA', '소변 추가': '소변 용기' };
 function containers(sel){
   const g = new Map();
@@ -389,124 +329,211 @@ function containers(sel){
   return g;
 }
 
-function renderSelected(r){
-  const sst = r.sst, oth = r.sel.filter(t => t.kind === 'oth');
-  $('selTitle').textContent = r.sel.length ? `담은 검사 ${r.sel.length}개` : '담은 검사';
-  $('reset').hidden = !r.sel.length;
-  $('empty').hidden = !!r.sel.length;
-  $('list').innerHTML = sst.map(t => {
+/* ---------- 표시용 ---------- */
+function volLabel(t){
+  if (t.kind === 'oth') return t.tube;
+  if (t.v == null) return '문의';
+  if (t.cnt > 1) return `${fmt(t.v)} µL × ${t.cnt}`;
+  return `${fmt(t.v)} µL`;
+}
+function tags(t){
+  const out = [];
+  if (t.st === '계산항목') out.push(['계산', '']);
+  if (t.tp) out.push([t.tp === 'OGTT' ? `${t.cnt}회 채혈` : `${t.tp} 따로 채혈`, '']);
+  if (t.box) out.push([t.box, 'warn']);
+  return out;
+}
+function metaOf(t){
+  const lines = [];
+  if (t.kind === 'oth') { lines.push({ txt: `${t.tube} 용기로 따로 채혈`, warn: true }); return lines; }
+  if (t.st === '계산항목') { const cs = comps(t); lines.push({ txt: cs ? `${cs.join(' + ')} 결과로 계산` : '계산 항목' }); }
+  else if (t.st === '수기') lines.push({ txt: '수기 검사' });
+  if (t.tp) lines.push({ txt: t.tp === 'OGTT' ? `${t.cnt}회 채혈 · 회마다 SST 따로` : `${t.tp} 채혈 · SST 따로` });
+  if (t.box) lines.push({ txt: `${t.box} · 아래 용기 안내 참고`, warn: true });
+  else if (t.ct) lines.push({ txt: t.ct });
+  return lines;
+}
+
+/* ---------- 검사 고르기 ---------- */
+const CAT_ORDER = ['당대사검사', '단백질·질소화합물검사', '효소활성검사', '전해질검사', '지질·영양 관련검사', '췌장·소화관기능검사', '혈청단백검사',
+  '간염검사', '바이러스 항원·항체검사', '감염증의 혈청반응검사', '자가항체검사', '알레르기검사', '갑상선기능검사', '부갑상선기능검사', '뇌하수체기능검사',
+  '부신피질기능검사', '생식샘태반기능검사', '골대사관련검사', '종양표지자검사', '비타민검사', '약물검사', '중금속검사'];
+const catName = c => /^유해물/.test(c || '') ? '유해물·유기용제검사' : (c || '기타');
+const CATS = (() => {
+  const m = new Map();
+  ALL.forEach(t => { const k = catName(t.cat); if (!m.has(k)) m.set(k, []); m.get(k).push(t); });
+  m.forEach(list => list.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'sst' ? -1 : 1) || a.c.localeCompare(b.c)));
+  const rank = k => { const i = CAT_ORDER.indexOf(k); return i < 0 ? (k === '기타' ? 999 : 500) : i; };
+  return [...m].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
+})();
+const open = new Set();
+
+function rowHTML(t, showCat){
+  const tg = tags(t).map(([x, cls]) => `<span class="tagx ${cls}">${esc(x)}</span>`).join('');
+  return `<label class="row">
+    <input type="checkbox" data-c="${t.c}" ${isSel(t.c) ? 'checked' : ''}>
+    <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <span class="rtext"><span class="rname">${esc(t.n)}</span>
+      <span class="rsub"><span class="code">${t.c}</span>${showCat ? `<span>· ${esc(catName(t.cat))}</span>` : ''}${tg}</span></span>
+    <span class="rvol ${t.kind === 'oth' ? 'other' : ''}">${esc(volLabel(t))}</span>
+  </label>`;
+}
+function renderPick(){
+  const q = $('q').value.trim();
+  $('clear').hidden = !q;
+  const box = $('pickList');
+  if (q) {
+    $('pickHint').textContent = '검색 결과에서 바로 체크하세요.';
+    const nq = norm(q);
+    const scored = [];
+    for (const t of ALL) {
+      let s = -1;
+      if (t.c === q) s = 0; else if (t.c.startsWith(q)) s = 1;
+      else if (norm(t.n).startsWith(nq)) s = 2; else if (norm(t.n).includes(nq)) s = 3;
+      if (s >= 0) scored.push([s, t]);
+    }
+    scored.sort((a, b) => a[0] - b[0] || a[1].c.localeCompare(b[1].c));
+    box.innerHTML = scored.length
+      ? `<div class="flat">${scored.slice(0, 60).map(([, t]) => rowHTML(t, true)).join('')}</div>`
+      : `<div class="none">“${esc(q)}”에 맞는 검사가 없습니다. 본사 의뢰 검사이거나 이 계산기에 없는 검사일 수 있으니, 검사안내책자를 확인하거나 센터로 문의해주세요.</div>`;
+    return;
+  }
+  $('pickHint').textContent = '분류를 눌러 펼친 뒤 검사를 체크하세요.';
+  box.innerHTML = CATS.map(([name, list], i) => {
+    const n = list.filter(t => isSel(t.c)).length, o = open.has(name);
+    return `<div class="group">
+      <button class="ghead" type="button" data-g="${esc(name)}" aria-expanded="${o}" aria-controls="g${i}">
+        <span class="gname">${esc(name)}</span>
+        <span class="gsel" ${n ? '' : 'hidden'}>${n}개 담음</span>
+        <span class="gcount">${list.length}</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="gbody" id="g${i}" ${o ? '' : 'hidden'}>${o ? list.map(t => rowHTML(t, false)).join('') : ''}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 담은 검사 ---------- */
+function renderSel(r){
+  $('selN').textContent = r.sel.length;
+  const body = $('selBody');
+  if (!r.sel.length) {
+    body.innerHTML = `<div class="empty"><b>아직 담은 검사가 없어요</b>'검사 고르기'에서 검사를 체크하면 여기에 모입니다.<br><button type="button" id="goPick">검사 고르러 가기</button></div>`;
+    return;
+  }
+  const items = r.sel.map(t => {
     const m = metaOf(t);
-    const vl = volLabel(t);
-    const na = t.v == null || t.st === '검체지수';
-    return `<li class="item">
-      <span class="code">${t.c}</span>
-      <div class="body"><div class="nm">${esc(t.n)}</div>${m.map(x => `<div class="meta ${x.warn ? 'warn' : ''}">${esc(x.txt)}</div>`).join('')}</div>
-      <span class="vol ${na ? 'na' : ''}">${esc(vl)}</span>
+    return `<li class="sitem">
+      <div class="rtext"><div class="rname">${esc(t.n)}</div>
+        <div class="meta">${t.c}</div>${m.map(x => `<div class="meta ${x.warn ? 'warn' : ''}">${esc(x.txt)}</div>`).join('')}</div>
+      <span class="rvol">${t.kind === 'oth' ? '' : esc(volLabel(t))}</span>
       <button class="rm" type="button" data-rm="${t.c}" aria-label="${esc(t.n)} 빼기">×</button>
     </li>`;
   }).join('');
-  const groups = containers(r.sel);
-  $('others').hidden = !groups.size;
-  $('olist').innerHTML = [...groups].map(([tube, items]) => `
+  const g = containers(r.sel);
+  const cards = [...g].map(([tube, its]) => `
     <div class="ocard">
-      <div class="hd"><span class="tube">${esc(tube)}</span><span>${items.length}개</span></div>
-      ${tube === 'NaF 튜브 (권장)' ? '<div class="intro">SST로 보내도 위 채혈량 계산에는 포함했습니다.</div>' : ''}
-      <ul>${items.map(({ t, fromSst }) => `<li><div class="t"><b>${t.c} ${esc(t.n)}</b>${fromSst ? '<em>SST 검사와 함께</em>' : ''}<span>${esc(t.ct)}</span></div>
-        ${fromSst ? '' : `<button class="rm" type="button" data-rm="${t.c}" aria-label="${esc(t.n)} 빼기">×</button>`}</li>`).join('')}</ul>
+      <div class="hd"><span>${esc(tube)}</span><span>${its.length}개</span></div>
+      ${tube === 'NaF 튜브 (권장)' ? '<div class="intro">SST로 보내도 채혈량 계산에는 포함했습니다.</div>' : ''}
+      <ul>${its.map(({ t }) => `<li><b>${t.c} ${esc(t.n)}</b><span>${esc(t.ct)}</span></li>`).join('')}</ul>
     </div>`).join('');
+  body.innerHTML = `<div class="sel-head"><h2>담은 검사 ${r.sel.length}개</h2><button class="linkbtn" id="reset" type="button">모두 비우기</button></div>
+    <ul class="slist">${items}</ul>
+    ${g.size ? `<h2 class="sec2">용기별로 함께 챙길 것</h2>${cards}` : ''}`;
 }
 
+/* ---------- 하단 결과 ---------- */
 function renderPanel(r){
   const has = r.serum > 0;
-  const big = $('blood');
-  if (!r.sel.length) {
-    big.className = 'big idle';
-    big.innerHTML = '검사를 담으면<br>채혈량이 표시됩니다';
-  } else if (!has) {
-    big.className = 'big idle';
-    big.innerHTML = r.sst.length ? '필요량을 계산할 수 없는<br>검사만 담겨 있습니다' : 'SST 채혈은 필요 없습니다';
-  } else {
-    big.className = 'big';
-    big.innerHTML = `${fmt(r.blood)}<span class="unit">mL</span>`;
-  }
   const multi = r.draws.length > 1 || r.draws.some(d => d.mult > 1);
+  const big = $('blood');
+  if (!r.sel.length) { big.className = 'big idle'; big.innerHTML = '검사를 체크하면<br>채혈량이 표시됩니다'; }
+  else if (!has) { big.className = 'big idle'; big.innerHTML = 'SST 채혈은<br>필요 없습니다'; }
+  else { big.className = 'big'; big.innerHTML = `${fmt(r.blood)}<span class="unit">mL</span>`; }
   $('bloodLbl').hidden = !has;
-  $('bloodLbl').textContent = multi ? `채혈할 전혈량 합계 · SST ${r.tubes}개` : '채혈할 전혈량 (SST)';
+  $('bloodLbl').textContent = multi ? `채혈할 전혈량 합계 · SST ${r.tubes}개` : `채혈할 전혈량 · SST ${r.tubes}개`;
   $('serumLine').hidden = !has;
   $('serumLine').innerHTML = !has ? '' : multi
     ? r.draws.map(d => `${esc(d.short)} <b>${fmt(d.blood)}</b>${d.mult > 1 ? ` × ${d.mult}` : ''}`).join(' · ') + ' mL'
-    : `장비에 필요한 혈청 <b>${fmt(r.serum)}</b> µL · SST ${r.tubes}개`;
-  $('toggle').hidden = !has;
-  if (!has) { $('bd').hidden = true; $('toggle').setAttribute('aria-expanded', 'false'); }
+    : `장비에 필요한 혈청 <b>${fmt(r.serum)}</b> µL`;
   const cg = [...containers(r.sel).keys()];
   $('extra').hidden = !cg.length;
-  $('extra').innerHTML = cg.length ? `함께 필요한 용기: <b>${cg.map(esc).join(', ')}</b>` : '';
-  const pw = $('pwarn');
-  pw.hidden = !r.warn.length;
-  pw.textContent = r.warn.length ? `필요량 미등록 ${r.warn.length}건 제외 · 실제로는 더 필요할 수 있음` : '';
+  $('extra').innerHTML = cg.length ? `＋ 함께 챙길 용기: <b>${cg.map(esc).join(', ')}</b>` : '';
+  $('toggle').hidden = !has;
+  $('goSel').hidden = !r.sel.length || $('tabSel').getAttribute('aria-selected') === 'true';
+  if (!has) { $('bd').hidden = true; $('toggle').setAttribute('aria-expanded', 'false'); }
 
-  // tube fill
   const top = 16, bottom = 94, H = bottom - top;
-  const frac = has ? Math.min(Math.max(...r.draws.map(d => d.blood)) / r.cap, 1) : 0;
-  const fillH = H * frac;
-  const serumH = fillH / r.factor;
-  const gelH = has ? Math.min(5, fillH * 0.12) : 0;
+  const frac = has ? Math.min(Math.max(...r.draws.map(d => d.blood)) / CAP, 1) : 0;
+  const fillH = H * frac, serumH = fillH / FACTOR, gelH = has ? Math.min(5, fillH * 0.12) : 0;
   const bloodH = Math.max(0, fillH - serumH - gelH);
   const set = (id, y, h) => { const el = $(id); el.setAttribute('y', y); el.setAttribute('height', h); };
-  set('tBlood', bottom - bloodH, bloodH);
-  set('tGel', bottom - bloodH - gelH, gelH);
-  set('tSerum', bottom - fillH, serumH);
+  set('tBlood', bottom - bloodH, bloodH); set('tGel', bottom - bloodH - gelH, gelH); set('tSerum', bottom - fillH, serumH);
 
-  // breakdown
   if (has) {
     const sec = r.draws.map(d => {
-      const rows = d.items.map(i => `<tr class="sub"><td>${esc(i.n)}${i.via ? ` <span>(${esc(i.via)})</span>` : ''}</td><td>${i.dup ? '같은 측정 · 0 µL' : i.v == null ? '미등록' : fmt(i.v) + ' µL'}</td></tr>`).join('');
+      const rows = d.items.map(i => `<tr class="sub"><td>${esc(i.n)}${i.via ? ` (${esc(i.via)})` : ''}</td><td>${i.dup ? '같은 측정 · 0 µL' : i.v == null ? '문의' : fmt(i.v) + ' µL'}</td></tr>`).join('');
       const dead = d.dead.filter(x => x.v > 0).map(x => `<tr class="sub"><td>Dead volume · ${esc(x.g)}</td><td>${fmt(x.v)} µL</td></tr>`).join('');
-      return `<tr class="grp"><td>${esc(d.name)}</td><td>${fmt(d.blood)} mL${d.mult > 1 ? ` × ${d.mult}` : ''}</td></tr>${rows}${dead}
-        <tr class="sub"><td>혈청 ${fmt(d.serum)} µL → 전혈 ${d.raw.toFixed(2)} mL (Hct ${r.hct}%, 여유 ${r.margin}%), 0.5 mL 단위 올림</td><td></td></tr>`;
+      return `<tr><td><b>${esc(d.name)}</b></td><td><b>${fmt(d.blood)} mL${d.mult > 1 ? ` × ${d.mult}` : ''}</b></td></tr>${rows}${dead}
+        <tr class="sub"><td>혈청 ${fmt(d.serum)} µL → 전혈 ${d.raw.toFixed(2)} mL, 0.5 mL 단위 올림</td><td></td></tr>`;
     }).join('<tr class="gap"><td colspan="2"></td></tr>');
-    $('bd').innerHTML = `<table class="bd-t">${sec}
-      <tr class="sum"><td>채혈할 전혈량${multi ? ' 합계' : ''}</td><td>${fmt(r.blood)} mL · SST ${r.tubes}개</td></tr>
-    </table>
-    <p class="bd-note">Dead volume은 장비가 검체를 흡인할 때 튜브 바닥에 남겨둬야 하는 최소량으로, 같은 장비 검사는 한 번만 더합니다. 시점이 다른 검사(30분, 2회차, OGTT 등)는 튜브를 따로 계산합니다. 전혈량 = 혈청 ÷ (1 − Hct) × (1 + 여유). Hct는 평균이 아니라 높은 쪽으로 잡아, 혈청이 적게 나오는 사람도 부족하지 않게 했습니다.</p>`;
+    $('bd').innerHTML = `<table class="bd-t">${sec}<tr class="sum"><td>채혈할 전혈량${multi ? ' 합계' : ''}</td><td>${fmt(r.blood)} mL · SST ${r.tubes}개</td></tr></table>
+      <p class="bd-note">Dead volume은 장비가 검체를 흡인할 때 튜브 바닥에 남겨둬야 하는 최소량으로, 같은 장비 검사는 한 번만 더합니다. 시점이 다른 검사는 튜브를 따로 계산합니다. 전혈량 = 혈청 ÷ (1 − Hct ${HCT}%) × (1 + 여유 ${MARGIN}%) — 혈청이 적게 나오는 사람도 부족하지 않게 Hct를 높게 잡았습니다.</p>`;
   }
 }
 
-function render(){
-  const r = calc();
-  renderResults();
-  renderSelected(r);
-  renderPanel(r);
-  // keep body padding above the fixed panel
-  document.body.style.paddingBottom = (document.querySelector('.panel').offsetHeight + 24) + 'px';
+function pad(){ document.body.style.paddingBottom = (document.querySelector('.panel').offsetHeight + 24) + 'px'; }
+function render(){ const r = calc(); renderPick(); renderSel(r); renderPanel(r); pad(); }
+function renderLight(){ const r = calc(); renderSel(r); renderPanel(r); pad();
+  // 열린 분류 머리의 '담음' 숫자만 갱신 (목록을 다시 그리지 않아 스크롤 위치 유지)
+  document.querySelectorAll('.ghead').forEach(h => {
+    const list = CATS.find(([n]) => n === h.dataset.g)[1];
+    const n = list.filter(t => isSel(t.c)).length, b = h.querySelector('.gsel');
+    b.hidden = !n; b.textContent = `${n}개 담음`;
+  });
 }
-
-function toggleSel(c){
+function setSel(c, on){
   const i = state.sel.indexOf(c);
-  if (i >= 0) state.sel.splice(i, 1); else state.sel.push(c);
-  save(); render();
+  if (on && i < 0) state.sel.push(c);
+  if (!on && i >= 0) state.sel.splice(i, 1);
+  save();
+}
+function showTab(which){
+  const pick = which === 'pick';
+  $('tabPick').setAttribute('aria-selected', pick); $('tabSel').setAttribute('aria-selected', !pick);
+  $('viewPick').hidden = !pick; $('viewSel').hidden = pick;
+  render();
+  window.scrollTo({ top: 0 });
 }
 
-$('q').addEventListener('input', renderResults);
-$('q').addEventListener('keydown', e => {
-  if (e.key === 'Enter') {
-    const first = $('results').querySelector('.res');
-    if (first) { toggleSel(first.dataset.c); }
-  } else if (e.key === 'Escape') { $('q').value = ''; renderResults(); }
+/* ---------- 이벤트 ---------- */
+$('q').addEventListener('input', () => { if ($('viewPick').hidden) showTab('pick'); else renderPick(); });
+$('clear').addEventListener('click', () => { $('q').value = ''; renderPick(); $('q').focus(); });
+$('pickList').addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
+  setSel(cb.dataset.c, cb.checked); renderLight();
 });
-$('clear').addEventListener('click', () => { $('q').value = ''; renderResults(); $('q').focus(); });
-$('results').addEventListener('click', e => { const b = e.target.closest('.res'); if (b) toggleSel(b.dataset.c); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) toggleSel(b.dataset.rm); });
-$('reset').addEventListener('click', () => { state.sel = []; save(); render(); });
+$('pickList').addEventListener('click', e => {
+  const h = e.target.closest('.ghead'); if (!h) return;
+  const g = h.dataset.g; open.has(g) ? open.delete(g) : open.add(g);
+  const y = h.getBoundingClientRect().top;
+  renderPick();
+  const nh = [...document.querySelectorAll('.ghead')].find(x => x.dataset.g === g);
+  if (nh) window.scrollBy(0, nh.getBoundingClientRect().top - y);
+});
+document.addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]'); if (rm) { setSel(rm.dataset.rm, false); render(); return; }
+  if (e.target.closest('#reset')) { state.sel = []; save(); render(); return; }
+  if (e.target.closest('#goPick')) { showTab('pick'); return; }
+});
+$('tabPick').addEventListener('click', () => showTab('pick'));
+$('tabSel').addEventListener('click', () => showTab('sel'));
+$('goSel').addEventListener('click', () => showTab('sel'));
 $('toggle').addEventListener('click', () => {
-  const open = $('toggle').getAttribute('aria-expanded') !== 'true';
-  $('toggle').setAttribute('aria-expanded', String(open));
-  $('bd').hidden = !open;
-  document.body.style.paddingBottom = (document.querySelector('.panel').offsetHeight + 24) + 'px';
+  const o = $('toggle').getAttribute('aria-expanded') !== 'true';
+  $('toggle').setAttribute('aria-expanded', String(o)); $('bd').hidden = !o; pad();
 });
-window.addEventListener('resize', () => { document.body.style.paddingBottom = (document.querySelector('.panel').offsetHeight + 24) + 'px'; });
-function comps(t){ return t.cp || null; }
-function baseOf(name){ return SST.find(x => x.n === name && x.st !== '계산항목'); }
+window.addEventListener('resize', pad);
 render();
 </script>
 </body>
